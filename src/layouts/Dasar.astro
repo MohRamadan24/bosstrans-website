@@ -25,7 +25,7 @@ const penuh = judul ? `${judul} | BossTrans` : 'BossTrans | Tour, gathering, dan
     <a class="merek" href={u()}>BOSS<span>TRANS</span></a>
     <nav class="lebar" aria-label="Utama">{menu.map(([p, n]) => <a href={u(p)} aria-current={kini(p)}>{n}</a>)}</nav>
     <a class="tombol" href={u('penawaran/')}>Minta penawaran</a>
-    <details><summary>Menu</summary><nav aria-label="Menu ponsel">{menu.map(([p, n]) => <a href={u(p)} aria-current={kini(p)}>{n}</a>)}<a href={u('penawaran/')}>Minta penawaran</a></nav></details>
+    <details><summary><span class="buka-menu">Menu</span><span class="tutup">Tutup</span></summary><nav aria-label="Menu ponsel">{menu.map(([p, n]) => <a href={u(p)} aria-current={kini(p)}>{n}</a>)}<a href={u('penawaran/')}>Minta penawaran</a></nav></details>
   </header>
   <main><slot /></main>
   <footer class="sisi">
@@ -47,6 +47,11 @@ const penuh = judul ? `${judul} | BossTrans` : 'BossTrans | Tour, gathering, dan
     };
     addEventListener('scroll', cek, { passive: true });
     cek();
+
+    // Menu ponsel tertutup saat area di luarnya disentuh atau tombol Escape ditekan.
+    const menuHp = atas.querySelector('details')!;
+    addEventListener('click', (e) => { if (menuHp.open && !(e.target as HTMLElement).closest('.atas nav, .atas summary')) menuHp.open = false; });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && menuHp.open) { menuHp.open = false; menuHp.querySelector('summary')!.focus(); } });
 
     // Judul bagian muncul kata demi kata, sekali saja.
     if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {

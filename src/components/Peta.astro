@@ -46,10 +46,14 @@ const titik = destinasi.map((d) => {
     const giliran = ++putaran, x = +b.dataset.x!, y = +b.dataset.y!;
     tombol.forEach((t) => t.setAttribute('aria-pressed', String(t === b)));
     peta.querySelectorAll<HTMLElement>('.pin').forEach((p) => p.classList.toggle('nyala', p.dataset.slug === slug));
+    // Di HP daftar nama digeser menyamping; nama terpilih dibawa ke tengah.
+    const daftar = peta.querySelector<HTMLElement>('.peta-daftar')!;
+    if (daftar.scrollWidth > daftar.clientWidth + 1) { const d = daftar.getBoundingClientRect(), t = b.getBoundingClientRect(); daftar.scrollBy({ left: t.left + t.width / 2 - d.left - d.width / 2, behavior: gerak ? 'smooth' : 'auto' }); }
     // Kamera membingkai Surabaya dan tujuannya sekaligus.
     const k = svg.getBoundingClientRect(), s = Math.max(k.width / 1180, k.height / 470);
     const lb = k.width / s, tb = k.height / s;
-    const z = Math.max(1, Math.min(6.5, lb * .5 / Math.max(30, Math.abs(x - sx)), tb * .42 / Math.max(18, Math.abs(y - sy))));
+    const hp = matchMedia('(max-width: 900px)').matches;
+    const z = Math.max(hp ? .4 : 1, Math.min(6.5, lb * (hp ? .44 : .5) / Math.max(30, Math.abs(x - sx)), tb * .42 / Math.max(18, Math.abs(y - sy))));
     const cx = (x + sx) / 2, cy = (y + sy) / 2 + tb * .1 / z;
     kamera.style.transform = `translate(${590 - cx * z}px,${235 - cy * z}px) scale(${z})`;
     peta.style.setProperty('--z', String(z * Math.min(1, s)));

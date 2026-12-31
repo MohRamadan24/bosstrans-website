@@ -37,8 +37,14 @@ nav.lebar a:hover,nav.lebar a[aria-current]{background-size:calc(100% - 22px) 1.
 .atas>.tombol{min-height:40px;padding:6px 18px;font-size:15px}
 .atas details{display:none}
 .atas summary{list-style:none;cursor:pointer;padding:11px 0}.atas summary::-webkit-details-marker{display:none}
-.atas details nav{position:absolute;inset:100% 0 auto;height:calc(100svh - 62px);background:var(--hijau);display:grid;align-content:start;padding:28px var(--tepi)}
-.atas details a{padding:12px 0;font:400 34px/1.15 var(--judul)}
+/* Menu layar kecil: panel ringkas setinggi isinya, halaman di belakangnya meredup */
+.atas summary{min-width:52px;text-align:right}.atas .tutup,.atas [open] .buka-menu{display:none}.atas [open] .tutup{display:inline}
+.atas details[open]::before{content:'';position:absolute;top:100%;left:0;right:0;height:100lvh;background:#0a1c1799}
+.atas details nav{position:absolute;inset:100% 0 auto;max-height:calc(100svh - 62px);overflow-y:auto;background:var(--hijau);display:grid;padding:4px var(--tepi) 20px}
+.atas details nav a{display:flex;align-items:center;min-height:50px;padding:0;font-size:17px;font-weight:500;border-bottom:1px solid #ffffff26}
+.atas details nav a[aria-current]{color:var(--emas)}
+.atas details nav a:last-child{justify-content:center;min-height:48px;margin-top:18px;border:0;border-radius:2px;background:var(--emas);color:var(--tua);font-size:16px;font-weight:600}
+@media(min-width:561px){.atas details nav a:last-child{display:none}}
 @media(max-width:1020px){nav.lebar{display:none}.atas details{display:block}}
 @media(max-width:560px){.atas>.tombol{display:none}}
 
@@ -258,7 +264,15 @@ footer .kaki{margin-top:26px;font-size:14px;color:#c3d3cc}
  .belah>img{height:78vw;max-height:620px}.belah.balik>img{order:0}
  .kolase,.rencana{grid-template-columns:minmax(0,1fr)}.tumpuk{height:64vw}
  .mosaik{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(150px,30vw,250px)}
- .peta{display:block;height:auto;max-height:none;padding-right:var(--tepi);padding-bottom:28px}.peta-teks{padding-top:100px}.peta-gambar{height:clamp(380px,62vw,520px);margin:20px calc(var(--tepi)*-1) 0;-webkit-mask:none;mask:none}
+ /* Peta di HP: judul, nama yang digeser menyamping, peta, lalu kartu; semuanya dalam satu layar */
+ .peta{display:flex;flex-direction:column;height:calc(100svh - 32px);min-height:520px;max-height:800px;padding:0}
+ .peta-teks{align-self:stretch;padding-top:78px}.peta h1{font-size:clamp(27px,7.4vw,44px);max-width:none;padding-inline:var(--tepi)}
+ .peta-daftar{display:flex;gap:26px;margin-top:14px;padding-inline:var(--tepi);overflow-x:auto;scrollbar-width:none}.peta-daftar::-webkit-scrollbar{display:none}
+ .peta-daftar p{flex:none}.peta-daftar small{font-size:13px}.peta-daftar span{flex-wrap:nowrap;column-gap:18px}
+ .peta-daftar button{min-height:42px;font-size:19px;white-space:nowrap}
+ .peta-gambar{flex:1;min-height:0;display:flex;flex-direction:column;-webkit-mask:none;mask:none}
+ .peta svg{position:static;flex:1;height:0}
+ .peta-kartu{position:static;width:auto;margin:0 var(--tepi) 20px}.peta-kartu .gb{width:92px;height:96px}.kt{padding:8px 16px;gap:1px}.kt b{font-size:22px}
  .trip li{grid-template-columns:112px minmax(0,1fr) auto;align-items:start}
  .trip img{grid-row:1/4;aspect-ratio:3/4}.trip time{grid-column:2/4}.trip time+div{grid-column:2/4}.trip time+div+div{grid-column:2/4}
  .trip .sisa{grid-column:2;grid-row:4}.trip .tautan{grid-column:3;grid-row:4;margin-top:-11px}
