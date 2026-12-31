@@ -1,0 +1,16 @@
+---
+// Enam foto berdiri berjajar; yang disentuh melebar dan menampilkan ceritanya.
+import { destinasi, u } from '../data.js';
+const isi = ['nusa-penida', 'tumpak-sewu', 'toraja', 'lombok', 'belitung', 'baluran'].map((s) => destinasi.find((d) => d.slug === s));
+---
+<ul class="kipas">
+  {isi.map((d, i) => <li class:list={[i === 0 && 'aktif']} style={`--n:${i}`}><a href={u(`destinasi/${d.slug}/`)}>
+    <img src={u(`img/${d.slug}-m.webp`)} alt="" width="1200" height="900" loading="lazy">
+    <span><b>{d.nama}</b><small>{d.ringkas}</small></span>
+  </a></li>)}
+</ul>
+<script>
+  const li = [...document.querySelectorAll<HTMLElement>('.kipas li')];
+  const buka = (x: HTMLElement) => li.forEach((l) => l.classList.toggle('aktif', l === x));
+  li.forEach((l) => { l.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') buka(l); }); l.addEventListener('focusin', () => buka(l)); });
+</script>

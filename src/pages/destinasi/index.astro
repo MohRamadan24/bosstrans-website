@@ -1,11 +1,12 @@
 ---
 import Dasar from '../../layouts/Dasar.astro';
+import Peta from '../../components/Peta.astro';
 import Katalog from '../../components/Katalog.astro';
 import Penutup from '../../components/Penutup.astro';
 import { destinasi } from '../../data.js';
 ---
 <Dasar judul="Destinasi wisata" ket={`${destinasi.length} pilihan destinasi wisata Indonesia untuk gathering kantor dan rombongan.`}>
-  <section class="sisi judul"><h1>{destinasi.length} tujuan di Indonesia</h1><p>Dari Jawa Timur yang bisa sehari pulang, sampai pulau yang perlu disiapkan jauh hari. Semua susunan acaranya bisa diubah.</p></section>
-  <section class="sisi isi-katalog"><Katalog /></section>
+  <Peta />
+  <section class="sisi isi-katalog pita"><div class="kepala"><h2>Lihat semuanya</h2><p class="redup">Susunan acaranya bisa diubah mengikuti rombongan.</p></div><Katalog /></section>
   <Penutup foto="raja-ampat" judul="Tujuannya belum ada di sini?" teks="Tulis saja di formulir. Kami cek apakah bisa dilayani." />
 </Dasar>

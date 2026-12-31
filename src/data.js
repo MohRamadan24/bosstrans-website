@@ -94,6 +94,8 @@ export const destinasi = [
 // Urutan tampil: yang dekat dan paling dicari lebih dulu.
 const urutan = ['bromo', 'bali', 'ijen', 'labuan-bajo', 'tumpak-sewu', 'yogyakarta', 'malang', 'nusa-penida', 'baluran', 'karimunjawa', 'raja-ampat', 'dieng', 'blitar', 'lombok', 'belitung', 'bandung', 'toba', 'toraja'];
 destinasi.sort((a, b) => urutan.indexOf(a.slug) - urutan.indexOf(b.slug));
+// Bujur dan lintang, dipakai peta di halaman destinasi.
+export const koordinat = { bromo: [112.953, -7.942], bali: [115.166, -8.275], ijen: [114.242, -8.058], 'labuan-bajo': [119.877, -8.496], 'tumpak-sewu': [112.917, -8.231], yogyakarta: [110.204, -7.608], malang: [112.526, -7.871], 'nusa-penida': [115.476, -8.75], baluran: [114.39, -7.85], karimunjawa: [110.43, -5.86], 'raja-ampat': [130.5, -0.55], dieng: [109.91, -7.21], blitar: [112.209, -8.016], lombok: [116.457, -8.411], belitung: [107.65, -2.55], bandung: [107.402, -7.166], toba: [98.85, 2.6], toraja: [119.9, -3.0] };
 export const daerah = ['Jawa Timur', 'Jawa Tengah & Barat', 'Bali & Nusa Tenggara', 'Sumatra, Sulawesi & Papua'];
 
 export const armada = [

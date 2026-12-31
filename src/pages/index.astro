@@ -2,7 +2,7 @@
 import Dasar from '../layouts/Dasar.astro';
 import Panggung from '../components/Panggung.astro';
 import Pilih from '../components/Pilih.astro';
-import Rel from '../components/Rel.astro';
+import Kipas from '../components/Kipas.astro';
 import Trip from '../components/Trip.astro';
 import Perjalanan from '../components/Perjalanan.astro';
 import Penutup from '../components/Penutup.astro';
@@ -11,17 +11,16 @@ import { faq, destinasi, u } from '../data.js';
 <Dasar ket="Gathering kantor, wisata rombongan, open trip, dan sewa kendaraan dari Pasuruan, Sidoarjo, dan Surabaya.">
   <Panggung pilih={['bromo', 'bali', 'ijen', 'labuan-bajo', 'raja-ampat', 'yogyakarta']} />
 
-  <section class="pita sisi pembuka"><p class="ujar">Kami mengurus kendaraan, penginapan, sampai susunan acara. Rombongan Anda tinggal naik dari Pasuruan, Sidoarjo, atau Surabaya.</p></section>
   <Pilih />
 
-  <section class="pita rapat-kanan">
-    <div class="kepala sisi"><h2>Mau dibawa ke mana rombongannya?</h2><a class="tautan" href={u('destinasi/')}>Lihat {destinasi.length} destinasi</a></div>
-    <Rel batas={12} />
+  <section class="pita sisi">
+    <div class="kepala"><h2>Mau dibawa ke mana rombongannya?</h2><a class="tautan" href={u('destinasi/')}>Lihat {destinasi.length} destinasi di peta</a></div>
+    <Kipas />
   </section>
 
-  <section class="belah hijau">
-    <img src={u('img/rombongan.webp')} alt="Rombongan duduk berangkulan menikmati pemandangan" width="1400" height="1000" loading="lazy">
-    <div><h2>Panitia ikut liburan juga</h2>
+  <section class="kolase hijau sisi">
+    <div class="tumpuk"><img class="t1" src={u('img/rombongan.webp')} alt="Rombongan duduk berangkulan menikmati pemandangan" width="1920" height="1300" loading="lazy"><img class="t2" src={u('img/acara.webp')} alt="Peserta mengikuti acara di dalam aula" width="1200" height="900" loading="lazy"><img class="t3" src={u('img/malang-s.webp')} alt="" width="480" height="600" loading="lazy"></div>
+    <div class="isi"><h2>Panitia ikut liburan juga</h2>
       <p>Gathering kantor biasanya melelahkan bagi yang mengurusnya. Serahkan kepada kami, dan pilih hanya yang dibutuhkan.</p>
       <ul class="deret"><li>Transportasi</li><li>hotel atau vila</li><li>makan rombongan</li><li>team building</li><li>gala dinner</li><li>dokumentasi</li></ul>
       <a class="tautan" href={u('rombongan/')}>Lihat paket gathering</a></div>

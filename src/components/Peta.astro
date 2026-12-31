@@ -1,0 +1,79 @@
+---
+// Peta Indonesia: kamera bergerak dari Surabaya menuju destinasi yang dipilih.
+import { destinasi, daerah, koordinat, u } from '../data.js';
+import peta from '../peta.json';
+const x = (l) => (l - 94.5) * 25, y = (l) => (7 - l) * 25;
+const [sx, sy] = [x(112.75), y(-7.26)];
+const titik = destinasi.map((d) => {
+  const [lo, la] = koordinat[d.slug], r = Math.PI / 180;
+  const h = Math.sin((la + 7.26) * r / 2) ** 2 + Math.cos(la * r) * Math.cos(7.26 * r) * Math.sin((lo - 112.75) * r / 2) ** 2;
+  return { ...d, x: x(lo), y: y(la), km: Math.round(12742 * Math.asin(Math.sqrt(h)) / 10) * 10 };
+});
+---
+<section class="peta hijau sisi" data-s={`${sx},${sy}`}>
+  <div class="peta-teks">
+    <h1>{destinasi.length} tujuan, berangkat dari Surabaya</h1>
+    <div class="peta-daftar">{daerah.map((n) => <p><small>{n}</small><span>{titik.filter((d) => d.daerah === n).map((d) => <button type="button" data-slug={d.slug} data-x={d.x} data-y={d.y} data-km={d.km} data-nama={d.nama} data-ket={`${d.wilayah}, ${d.durasi}`} aria-pressed="false">{d.nama}</button>)}</span></p>)}</div>
+  </div>
+  <div class="peta-gambar">
+    <svg viewBox="0 0 1180 470" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g class="kamera">
+        <path class="jauh" transform="scale(.1)" d={peta.tetangga} /><path class="darat" transform="scale(.1)" d={peta.indonesia} />
+        <path class="rute-bawah" pathLength="1" /><path class="rute" pathLength="1" />
+        {titik.map((d) => <g class="pin" data-slug={d.slug} transform={`translate(${d.x} ${d.y})`}><circle r="4" /></g>)}
+        <g class="pin asal" transform={`translate(${sx} ${sy})`}><circle r="6" /><text x="11" y="-9">Surabaya</text></g>
+      </g>
+    </svg>
+    <a class="peta-kartu" href={u(`destinasi/${titik[0].slug}/`)} data-img={u('img/')} data-url={u('destinasi/')}>
+      <span class="gb"><img src={u(`img/${titik[0].slug}-s.webp`)} alt="" width="480" height="600"></span>
+      <span class="kt"><b>{titik[0].nama}</b><small>{titik[0].wilayah}, {titik[0].durasi}</small><em>± {titik[0].km} km garis lurus dari Surabaya</em></span>
+    </a>
+  </div>
+</section>
+<script>
+  const peta = document.querySelector<HTMLElement>('.peta')!;
+  const svg = peta.querySelector('svg')!, kamera = peta.querySelector<SVGGElement>('.kamera')!;
+  const rute = peta.querySelector<SVGPathElement>('.rute')!, bawah = peta.querySelector('.rute-bawah')!;
+  const tombol = [...peta.querySelectorAll<HTMLButtonElement>('.peta-daftar button')];
+  const kartu = peta.querySelector<HTMLAnchorElement>('.peta-kartu')!;
+  const [sx, sy] = peta.dataset.s!.split(',').map(Number);
+  const gerak = matchMedia('(prefers-reduced-motion: no-preference)').matches;
+  let kini = '', putaran = 0;
+  const pilih = async (b: HTMLButtonElement) => {
+    const { slug, nama, ket, km } = b.dataset as Record<string, string>;
+    if (slug === kini) return;
+    kini = slug;
+    const giliran = ++putaran, x = +b.dataset.x!, y = +b.dataset.y!;
+    tombol.forEach((t) => t.setAttribute('aria-pressed', String(t === b)));
+    peta.querySelectorAll<HTMLElement>('.pin').forEach((p) => p.classList.toggle('nyala', p.dataset.slug === slug));
+    // Kamera membingkai Surabaya dan tujuannya sekaligus.
+    const k = svg.getBoundingClientRect(), s = Math.max(k.width / 1180, k.height / 470);
+    const lb = k.width / s, tb = k.height / s;
+    const z = Math.max(1, Math.min(6.5, lb * .5 / Math.max(30, Math.abs(x - sx)), tb * .42 / Math.max(18, Math.abs(y - sy))));
+    const cx = (x + sx) / 2, cy = (y + sy) / 2 + tb * .1 / z;
+    kamera.style.transform = `translate(${590 - cx * z}px,${235 - cy * z}px) scale(${z})`;
+    peta.style.setProperty('--z', String(z * Math.min(1, s)));
+    const lengkung = Math.hypot(x - sx, y - sy) * .28, d = `M${sx},${sy}Q${cx + (y - sy) * .1},${(y + sy) / 2 - lengkung} ${x},${y}`;
+    rute.setAttribute('d', d); bawah.setAttribute('d', d);
+    if (gerak) rute.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 1500, delay: 350, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'backwards' });
+    const img = new Image(); img.src = `${kartu.dataset.img}${slug}-s.webp`; img.alt = '';
+    await img.decode().catch(() => {});
+    if (giliran !== putaran) return;
+    kartu.href = `${kartu.dataset.url}${slug}/`;
+    const gb = kartu.querySelector('.gb')!;
+    gb.append(img);
+    while (gb.children.length > 2) gb.firstElementChild!.remove();
+    if (gerak) img.animate([{ clipPath: 'inset(0 0 0 100%)', transform: 'scale(1.25)' }, { clipPath: 'inset(0)', transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.2,.7,.15,1)' });
+    kartu.querySelector('b')!.textContent = nama;
+    kartu.querySelector('small')!.textContent = ket;
+    kartu.querySelector('em')!.textContent = `± ${km} km garis lurus dari Surabaya`;
+  };
+  // Perkenalan singkat tiga tujuan, berhenti begitu pengunjung memilih sendiri.
+  let jam: number[] = [];
+  const henti = () => { jam.forEach(clearTimeout); jam = []; };
+  const cari = (s: string) => tombol.find((t) => t.dataset.slug === s)!;
+  pilih(cari('bromo'));
+  if (gerak) jam = [['labuan-bajo', 3000], ['toba', 6200], ['ijen', 9400]].map(([s, t]) => window.setTimeout(() => pilih(cari(s as string)), t as number));
+  tombol.forEach((b) => { b.addEventListener('click', () => { henti(); pilih(b); }); b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { henti(); pilih(b); } }); b.addEventListener('focus', henti); });
+  addEventListener('resize', () => { const b = cari(kini); kini = ''; pilih(b); });
+</script>

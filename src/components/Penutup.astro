@@ -2,5 +2,5 @@
 import { u } from '../data.js';
 const { foto = 'labuan-bajo', judul = 'Tanggalnya sudah ada?', teks = 'Kirim perkiraan tanggal dan jumlah orang. Tujuannya boleh menyusul.' } = Astro.props;
 ---
-<section class="penutup"><img src={u(`img/${foto}-l.webp`)} alt="" width="1920" height="1200" loading="lazy">
+<section class="penutup"><div class="latar"><img src={u(`img/${foto}-l.webp`)} alt="" width="1920" height="1200" loading="lazy"></div>
   <div class="sisi"><h2>{judul}</h2><p>{teks}</p><a class="tombol" href={u('penawaran/')}>Minta penawaran</a></div></section>

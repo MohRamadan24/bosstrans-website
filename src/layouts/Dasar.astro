@@ -39,20 +39,35 @@ const penuh = judul ? `${judul} | BossTrans` : 'BossTrans | Tour, gathering, dan
   <script>
     // Kepala halaman tembus pandang di atas foto, lalu padat setelah digulir.
     const atas = document.querySelector('header.atas')!;
-    const cek = () => atas.classList.toggle('padat', scrollY > 60);
+    // Menyingkir saat menggulir turun supaya layar laptop lega, kembali saat menggulir naik.
+    let dulu = 0;
+    const cek = () => {
+      atas.classList.toggle('padat', scrollY > 60);
+      if (Math.abs(scrollY - dulu) > 6) { atas.classList.toggle('sembunyi', scrollY > dulu && scrollY > 200 && !atas.querySelector('details[open]')); dulu = scrollY; }
+    };
     addEventListener('scroll', cek, { passive: true });
     cek();
 
+    // Judul bagian muncul kata demi kata, sekali saja.
+    if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      const lihat = new IntersectionObserver((daftar) => { for (const d of daftar) if (d.isIntersecting) { d.target.classList.add('tampak'); lihat.unobserve(d.target); } });
+      document.querySelectorAll<HTMLElement>('main h2:not(.panggung h2)').forEach((h) => {
+        if (h.children.length || h.getBoundingClientRect().top < innerHeight) return;
+        const kata = h.textContent!.trim().split(/\s+/);
+        h.replaceChildren(...kata.flatMap((k, n) => { const a = document.createElement('span'), b = document.createElement('span'); a.className = 'kata'; b.textContent = k; b.style.setProperty('--n', String(n)); a.append(b); return n ? [' ', a] : [a]; }));
+        h.classList.add('susun'); lihat.observe(h);
+      });
+    }
     // Yang dipantau pembungkusnya, karena foto yang masih terpotong penuh dianggap tidak terlihat.
     // Foto tersingkap sekali saat pertama terlihat. Teks tidak pernah disembunyikan.
     if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
       const pantau = new IntersectionObserver((daftar) => {
-        for (const d of daftar) if (d.isIntersecting) { (d.target.matches('.belah') ? d.target : d.target.querySelector('.bingkai'))!.classList.add('tampak'); pantau.unobserve(d.target); }
+        for (const d of daftar) if (d.isIntersecting) { (d.target.matches('.belah, .kipas, .mosaik a, .trip li') ? d.target : d.target.querySelector('.bingkai'))!.classList.add('tampak'); pantau.unobserve(d.target); }
       }, { rootMargin: '0px 0px -6% 0px' });
-      document.querySelectorAll<HTMLElement>('.bingkai, .belah').forEach((el) => {
+      document.querySelectorAll<HTMLElement>('.bingkai, .belah, .kipas, .mosaik a, .trip li').forEach((el) => {
         if (el.getBoundingClientRect().top < innerHeight) return;
         el.classList.add('nanti');
-        pantau.observe(el.matches('.belah') ? el : el.parentElement!);
+        pantau.observe(!el.matches('.bingkai') ? el : el.parentElement!);
       });
     }
   </script>
