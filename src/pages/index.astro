@@ -3,12 +3,14 @@ import Dasar from '../layouts/Dasar.astro';
 import Pilih from '../components/Pilih.astro';
 import Kartu from '../components/Kartu.astro';
 import Trip from '../components/Trip.astro';
+import Perjalanan from '../components/Perjalanan.astro';
 import { faq, u } from '../data.js';
 ---
-<Dasar ket="Gathering kantor, wisata rombongan, open trip, dan sewa kendaraan dari Pasuruan, Sidoarjo, dan Surabaya.">
-  <section class="hero sisi">
+<Dasar atasFoto ket="Gathering kantor, wisata rombongan, open trip, dan sewa kendaraan dari Pasuruan, Sidoarjo, dan Surabaya.">
+  <section class="hero utama sisi">
     <picture><source media="(max-width:700px)" srcset={u('img/hero-m.webp')}><img src={u('img/hero.webp')} alt="Gunung Bromo dan Semeru di atas lautan kabut saat pagi" width="2000" height="1200" fetchpriority="high"></picture>
-    <h1>Gathering dan liburan rombongan, tinggal berangkat</h1>
+    <div class="fajar" aria-hidden="true"></div><div class="halimun" aria-hidden="true"></div><div class="halimun dua-k" aria-hidden="true"></div>
+    <h1><span>Gathering dan liburan</span> <span>rombongan, tinggal berangkat</span></h1>
     <p>Kendaraan, penginapan, sampai susunan acara kami siapkan. Berangkat dari Pasuruan, Sidoarjo, dan Surabaya.</p>
     <div class="aksi"><a class="tombol" href={u('penawaran/')}>Minta penawaran</a><a class="tombol garis" href={u('destinasi/')}>Lihat destinasi</a></div>
   </section>
@@ -33,15 +35,7 @@ import { faq, u } from '../data.js';
     <p style="margin-top:18px"><a class="tautan" href={u('open-trip/')}>Semua jadwal open trip</a></p>
   </section>
 
-  <section class="pita kabut">
-    <div class="kepala"><h2>Dari obrolan sampai berangkat</h2></div>
-    <ol class="langkah">
-      <li><h3>Ceritakan rencananya</h3><p>Tanggal, jumlah orang, dan tujuan. Perkiraan saja cukup.</p></li>
-      <li><h3>Terima penawaran</h3><p>Rincian kendaraan, hotel, acara, dan biaya untuk rombongan Anda.</p></li>
-      <li><h3>Sesuaikan dan kunci</h3><p>Ubah yang perlu diubah, lalu amankan tanggal dengan uang muka.</p></li>
-      <li><h3>Berangkat</h3><p>Rombongan dijemput di titik yang sudah disepakati.</p></li>
-    </ol>
-  </section>
+  <Perjalanan />
 
   <section class="pita sampingan">
     <div class="isi" style="align-content:start"><h2>Yang sering ditanyakan</h2><a class="tautan" href={u('penawaran/')}>Tanya hal lain</a></div>

@@ -1,10 +1,11 @@
 ---
+import Punggung from '../../components/Punggung.astro';
 import Dasar from '../../layouts/Dasar.astro';
 import Kartu from '../../components/Kartu.astro';
 import { u } from '../../data.js';
 ---
 <Dasar judul="Destinasi wisata" ket="Pilihan destinasi wisata Indonesia untuk gathering kantor dan rombongan.">
-  <section class="sisi hijau judul"><h1>Destinasi di Indonesia</h1><p>Setiap tujuan bisa disusun ulang untuk gathering, keluarga, atau sekolah.</p></section>
+  <section class="sisi hijau judul"><h1>Destinasi di Indonesia</h1><p>Setiap tujuan bisa disusun ulang untuk gathering, keluarga, atau sekolah.</p><Punggung /></section>
   <section class="pita"><Kartu /></section>
   <section class="pita kabut"><div class="isi"><h2>Tujuannya belum ada di sini?</h2><p>Malang, Banyuwangi, Karimunjawa, atau kota lain, tulis saja di formulir. Kami cek apakah bisa dilayani.</p><a class="tombol" href={u('penawaran/')}>Usulkan tujuan</a></div></section>
 </Dasar>

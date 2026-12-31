@@ -1,9 +1,10 @@
 ---
+import Punggung from '../components/Punggung.astro';
 import Dasar from '../layouts/Dasar.astro';
 import { layanan, destinasi, situs } from '../data.js';
 ---
 <Dasar judul="Minta penawaran" ket="Kirim rencana perjalanan rombongan dan minta penawaran lewat WhatsApp.">
-  <section class="sisi hijau judul"><h1>Ceritakan rencananya</h1><p>Isi yang sudah pasti saja. Sisanya bisa dibicarakan lewat WhatsApp.</p></section>
+  <section class="sisi hijau judul"><h1>Ceritakan rencananya</h1><p>Isi yang sudah pasti saja. Sisanya bisa dibicarakan lewat WhatsApp.</p><Punggung /></section>
   <section class="pita sampingan">
     <div class="isi" style="align-content:start"><h2>Setelah formulir dikirim</h2><p>WhatsApp terbuka dengan pesan yang sudah tersusun. Periksa, lalu tekan kirim.</p><p class="redup">Situs ini tidak menyimpan data yang Anda isi.</p></div>
     <form class="minta" id="minta" novalidate data-wa={situs.whatsapp}>

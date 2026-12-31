@@ -1,11 +1,12 @@
 ---
+import Punggung from '../components/Punggung.astro';
 import Dasar from '../layouts/Dasar.astro';
 import Pilih from '../components/Pilih.astro';
 import Kendaraan from '../components/Kendaraan.astro';
 import { armada, rp, u } from '../data.js';
 ---
 <Dasar judul="Sewa mobil, Hiace, Elf, dan bus" ket="Sewa mobil, Hiace, Elf, dan bus pariwisata di Pasuruan, Sidoarjo, dan Surabaya.">
-  <section class="sisi hijau judul"><h1>Sewa kendaraan</h1><p>Dari mobil keluarga sampai bus besar, untuk wisata, dinas, dan acara.</p></section>
+  <section class="sisi hijau judul"><h1>Sewa kendaraan</h1><p>Dari mobil keluarga sampai bus besar, untuk wisata, dinas, dan acara.</p><Punggung /></section>
   <section class="pita">
     <ul class="unit">{armada.map((a) => <li>
       <Kendaraan unit={a} />

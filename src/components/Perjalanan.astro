@@ -1,0 +1,71 @@
+---
+// Bus berangkat malam dan tiba saat matahari terbit, mengikuti gulir halaman.
+// Tanpa JavaScript atau dengan "kurangi gerakan", tampil sebagai gambar pagi yang diam.
+import Kendaraan from './Kendaraan.astro';
+import { armada } from '../data.js';
+const langkah = [
+  ['Ceritakan rencananya', 'Tanggal, jumlah orang, dan tujuan. Perkiraan saja cukup.'],
+  ['Terima penawaran', 'Rincian kendaraan, hotel, acara, dan biaya untuk rombongan Anda.'],
+  ['Sesuaikan dan kunci', 'Ubah yang perlu diubah, lalu amankan tanggal dengan uang muka.'],
+  ['Berangkat', 'Rombongan dijemput di titik yang sudah disepakati.'],
+];
+const bukit = (dasar, a, f, geser) => {
+  let d = 'M0 300';
+  for (let x = 0; x <= 2600; x += 20) d += ` L${x} ${(dasar + Math.sin(x * f + geser) * a + Math.sin(x * f * 2.7 + geser * 2) * a * 0.35).toFixed(1)}`;
+  return d + ' L2600 300Z';
+};
+const tinggiBukit = (x) => 235 + Math.sin(x * 0.0047 + 1) * 22 + Math.sin(x * 0.0047 * 2.7 + 2) * 22 * 0.35;
+const cemara = Array.from({ length: 46 }, (_, i) => {
+  const x = 25 + i * 56 + ((i * 37) % 29);
+  return { x, y: tinggiBukit(x) + 4, h: 34 + ((i * 53) % 38) };
+}).filter((_, i) => i % 7 !== 3 && i % 11 !== 5);
+let benih = 11;
+const acak = () => (benih = (benih * 16807) % 2147483647) / 2147483647;
+const bintang = Array.from({ length: 60 }, (_, i) => [(acak() * 100).toFixed(1), (acak() ** 1.4 * 60).toFixed(1), i % 6 ? 0.8 : 1.4]);
+---
+<section class="jalan" aria-labelledby="judul-jalan">
+  <div class="panggung">
+    <div class="langit" aria-hidden="true">
+      <div class="surya"></div>
+      <svg class="lapis jauh" viewBox="0 0 2600 300"><path d="M0 300 V214 Q170 196 330 206 Q470 190 590 120 Q672 66 716 40 Q740 32 764 41 Q826 82 900 134 Q1010 200 1160 196 Q1330 178 1450 200 Q1600 212 1720 160 Q1800 126 1850 122 L1910 124 Q1990 160 2080 196 Q2300 180 2600 212 V300Z" fill="#7d8fa0"/><path d="M740 34 Q764 41 826 82 Q900 134 1010 178 Q900 160 846 118 Q800 100 740 34Z" fill="#c99a83"/></svg>
+      <svg class="lapis tengah" viewBox="0 0 2600 300"><path d={bukit(190, 26, 0.0061, 0)} fill="#53736f"/></svg>
+      <div class="kabut-jalan"></div>
+      <svg class="lapis dekat" viewBox="0 0 2600 300"><path d={bukit(235, 22, 0.0047, 1)} fill="#2c5445"/>
+        {cemara.map(({ x, y, h }) => <path d={`M${x} ${y - h} Q${x + h * 0.07} ${y - h * 0.5} ${x + h * 0.2} ${y} H${x - h * 0.2} Q${x - h * 0.07} ${y - h * 0.5} ${x} ${y - h}Z`} fill="#234739"/>)}</svg>
+      <div class="aspal"><i></i></div>
+      <div class="bus"><Kendaraan unit={armada[4]} /></div>
+      <div class="malam">{bintang.map(([x, y, r]) => <i style={`left:${x}%;top:${y}%;width:${r * 2}px;height:${r * 2}px`}></i>)}</div>
+      <div class="bus sorot"><span></span><b></b></div>
+    </div>
+    <h2 id="judul-jalan">Dari obrolan sampai berangkat</h2>
+    <ol>{langkah.map(([j, k], i) => <li style={`--i:${i}`}><h3>{j}</h3><p>{k}</p></li>)}</ol>
+  </div>
+</section>
+<script>
+  const jalan = document.querySelector<HTMLElement>('.jalan')!;
+  const butir = [...jalan.querySelectorAll('li')];
+  const boleh = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 560px)');
+  let kini = 0, bingkai = 0;
+  const tujuan = () => {
+    const r = jalan.getBoundingClientRect();
+    return Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+  };
+  const gambar = () => {
+    const t = tujuan();
+    kini += (t - kini) * 0.12;
+    if (Math.abs(t - kini) < 0.0005) kini = t;
+    jalan.style.setProperty('--p', kini.toFixed(4));
+    const aktif = Math.min(3, Math.floor(kini * 4));
+    butir.forEach((li, i) => li.classList.toggle('aktif', i === aktif));
+    bingkai = kini === t ? 0 : requestAnimationFrame(gambar);
+  };
+  const mulai = () => { if (boleh.matches && !bingkai) bingkai = requestAnimationFrame(gambar); };
+  const atur = () => {
+    jalan.classList.toggle('hidup', boleh.matches);
+    if (boleh.matches) mulai(); else jalan.style.removeProperty('--p');
+  };
+  boleh.addEventListener('change', atur);
+  addEventListener('scroll', mulai, { passive: true });
+  addEventListener('resize', mulai);
+  atur();
+</script>

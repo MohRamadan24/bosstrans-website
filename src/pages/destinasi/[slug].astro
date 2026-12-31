@@ -4,8 +4,8 @@ import { destinasi, u } from '../../data.js';
 export const getStaticPaths = () => destinasi.map((d) => ({ params: { slug: d.slug }, props: { d } }));
 const { d } = Astro.props;
 ---
-<Dasar judul={`Wisata ${d.nama}`} ket={`${d.ringkas} Paket rombongan ${d.nama} dari Pasuruan, Sidoarjo, dan Surabaya.`}>
-  <section class="hero kecil sisi"><img src={u(`img/${d.slug}.webp`)} alt={`Pemandangan ${d.nama}`} width="1200" height="900" fetchpriority="high"><h1>{d.nama}</h1><p>{d.ringkas}</p></section>
+<Dasar atasFoto judul={`Wisata ${d.nama}`} ket={`${d.ringkas} Paket rombongan ${d.nama} dari Pasuruan, Sidoarjo, dan Surabaya.`}>
+  <section class="hero kecil sisi"><img src={u(`img/${d.slug}.webp`)} alt={`Pemandangan ${d.nama}`} width="1200" height="900" fetchpriority="high" style={`view-transition-name:foto-${d.slug}`}><h1>{d.nama}</h1><p>{d.ringkas}</p></section>
   <section class="pita sampingan">
     <div class="isi" style="align-content:start">
       <h2>Sekilas</h2>

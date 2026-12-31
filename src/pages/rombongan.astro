@@ -4,7 +4,7 @@ import Pilih from '../components/Pilih.astro';
 import { u } from '../data.js';
 const minta = (l) => u(`penawaran/?layanan=${encodeURIComponent(l)}`);
 ---
-<Dasar judul="Gathering kantor dan wisata rombongan" ket="Paket gathering kantor, outing, wisata keluarga, dan kunjungan sekolah. Komponen acara bisa dipilih.">
+<Dasar atasFoto judul="Gathering kantor dan wisata rombongan" ket="Paket gathering kantor, outing, wisata keluarga, dan kunjungan sekolah. Komponen acara bisa dipilih.">
   <section class="hero kecil sisi"><img src={u('img/rombongan.webp')} alt="Rombongan duduk berangkulan" width="1400" height="1000" fetchpriority="high"><h1>Gathering kantor dan rombongan</h1><p>Satu tim mengurus perjalanan, penginapan, dan acaranya.</p></section>
   <section class="pita">
     <div class="kepala"><h2>Pilih lama acaranya</h2><p class="redup">Contoh susunan untuk bahan diskusi panitia. Semuanya bisa diubah.</p></div>

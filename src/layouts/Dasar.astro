@@ -2,7 +2,7 @@
 import '@fontsource-variable/archivo/wdth.css';
 import '../style.css';
 import { situs, u, wa } from '../data.js';
-const { judul, ket } = Astro.props;
+const { judul, ket, atasFoto = false } = Astro.props;
 const menu = [['destinasi/', 'Destinasi'], ['rombongan/', 'Gathering & rombongan'], ['open-trip/', 'Open trip'], ['sewa-kendaraan/', 'Sewa kendaraan'], ['tentang/', 'Tentang']];
 const kini = (p) => Astro.url.pathname.startsWith(u(p)) ? 'page' : undefined;
 const kanon = new URL(Astro.url.pathname, Astro.site);
@@ -20,7 +20,7 @@ const penuh = judul ? `${judul} | BossTrans` : 'BossTrans | Tour, gathering, dan
 </head>
 <body>
   {situs.demo && <div class="demo sisi"><p>Situs demo: harga, jadwal, dan kapasitas masih contoh.</p></div>}
-  <header class="atas sisi">
+  <header class:list={["atas sisi", atasFoto && "bening"]}>
     <a class="merek" href={u()}>BOSS<span>TRANS</span></a>
     <nav class="lebar" aria-label="Utama">{menu.map(([p, n]) => <a href={u(p)} aria-current={kini(p)}>{n}</a>)}</nav>
     <a class="tombol" href={u('penawaran/')}>Minta penawaran</a>
@@ -35,5 +35,25 @@ const penuh = judul ? `${judul} | BossTrans` : 'BossTrans | Tour, gathering, dan
     </div>
     <p class="kaki sumber">Foto destinasi dari Unsplash.</p>
   </footer>
+  <script>
+    // Kepala halaman tembus pandang di atas foto, lalu padat setelah digulir.
+    const atas = document.querySelector('header.atas')!;
+    const cek = () => atas.classList.toggle('padat', scrollY > 60);
+    addEventListener('scroll', cek, { passive: true });
+    cek();
+
+    // Bagian di bawah layar pertama muncul halus sekali saja.
+    if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
+      const pantau = new IntersectionObserver((daftar) => {
+        for (const d of daftar) if (d.isIntersecting) { d.target.classList.add('tampak'); pantau.unobserve(d.target); }
+      }, { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll<HTMLElement>('.kepala, .mozaik a, .dua > *, .trip li, .unit li, .langkah > *, .sampingan > *').forEach((el) => {
+        if (el.getBoundingClientRect().top < innerHeight) return;
+        el.style.setProperty('--urut', String(Math.min(3, [...el.parentElement!.children].indexOf(el) % 4)));
+        el.classList.add('nanti');
+        pantau.observe(el);
+      });
+    }
+  </script>
 </body>
 </html>

@@ -1,9 +1,10 @@
 ---
+import Punggung from '../components/Punggung.astro';
 import Dasar from '../layouts/Dasar.astro';
 import { faq, situs, u, wa } from '../data.js';
 ---
 <Dasar judul="Tentang" ket="Tentang BossTrans, layanan tour, travel, dan sewa kendaraan di Pasuruan, Sidoarjo, dan Surabaya.">
-  <section class="sisi hijau judul"><h1>Full trip, full senyum, Bossku</h1><p>{situs.pt} melayani perjalanan rombongan dari Pasuruan, Sidoarjo, dan Surabaya.</p></section>
+  <section class="sisi hijau judul"><h1>Full trip, full senyum, Bossku</h1><p>{situs.pt} melayani perjalanan rombongan dari Pasuruan, Sidoarjo, dan Surabaya.</p><Punggung /></section>
   <section class="pita dua">
     <div class="isi"><h2>Yang kami kerjakan</h2><ul class="butir"><li>Gathering kantor</li><li>Paket wisata</li><li>Open trip</li><li>Sewa mobil</li><li>Sewa bus</li><li>Sopir</li></ul>
     <div class="aksi"><a class="tombol" href={wa('Halo BossTrans, saya mau bertanya.')} target="_blank" rel="noopener">Tanya lewat WhatsApp</a></div>

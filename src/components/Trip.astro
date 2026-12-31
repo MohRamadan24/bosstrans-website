@@ -12,7 +12,7 @@ const urut = [...trip].sort((a, b) => a.tgl.localeCompare(b.tgl));
       <time datetime={t.tgl}>{tgl(t.tgl, { day: 'numeric', month: 'short', year: 'numeric' })}<small>{tgl(t.tgl, { weekday: 'long' })}</small></time>
       <div><b>{t.tujuan}</b><small>{t.lama}, jemput {t.kumpul}</small></div>
       <div><b>{rp(t.harga)}</b><small>per orang</small></div>
-      <span class:list={['sisa', sisa === 0 ? 'penuh' : sisa <= 8 && 'sedikit']}>{sisa ? `Sisa ${sisa} kursi` : 'Penuh'}</span>
+      <span class:list={['sisa', sisa === 0 ? 'penuh' : sisa <= 8 && 'sedikit']}>{sisa ? `Sisa ${sisa} kursi` : 'Penuh'}<i aria-hidden="true"><b style={`width:${t.terisi / t.kuota * 100}%`}></b></i></span>
       {sisa
         ? <a class="tombol" target="_blank" rel="noopener" href={wa(`Halo BossTrans, saya mau ikut open trip ${t.tujuan} tanggal ${kapan}. Masih ada kursi?`)}>Ikut trip</a>
         : <a class="tombol garis" target="_blank" rel="noopener" href={wa(`Halo BossTrans, open trip ${t.tujuan} tanggal ${kapan} sudah penuh. Kapan jadwal berikutnya?`)}>Tanya jadwal</a>}

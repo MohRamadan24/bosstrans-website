@@ -35,5 +35,6 @@ const lebar = (akhir - awal) / jumlah;
     <path d={`M4 ${t*.62} H${(bus ? p-56 : p-5)} V${t*.62+6} H4Z`} fill="#eda544"/>
     <rect x={p-14} y={t*.68} width="10" height="8" rx="2" fill="#fff3d6"/><rect x="4" y={t*.68} width="5" height="11" fill="#c4442e"/>
   </>}
-  {roda.map((x) => <><circle cx={x} cy={t-r} r={r} fill="#14241f"/><circle cx={x} cy={t-r} r={r*.5} fill="#cfd8d4"/></>)}
+  {roda.map((x) => <g class="roda"><circle cx={x} cy={t-r} r={r} fill="#14241f"/><circle cx={x} cy={t-r} r={r*.56} fill="#cfd8d4"/>
+    {[0, 72, 144, 216, 288].map((s) => <circle cx={x + Math.sin(s * Math.PI / 180) * r * .34} cy={t - r - Math.cos(s * Math.PI / 180) * r * .34} r={r*.1} fill="#50625b"/>)}</g>)}
 </svg>
