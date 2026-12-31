@@ -27,7 +27,7 @@ const alamatRelatif = {
 };
 
 export default defineConfig({
-  site: 'https://mohramadan24.github.io',
+  site: 'https://boss-trans.trinitymerge.my.id',
   base,
   trailingSlash: 'always',
   integrations: [alamatRelatif],

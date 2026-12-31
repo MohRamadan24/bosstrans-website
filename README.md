@@ -18,7 +18,7 @@ Harga, jadwal open trip, armada, destinasi, dan FAQ ada di `src/data.js`. Foto a
 - [ ] Ganti foto Unsplash dengan dokumentasi asli
 - [ ] Ganti tulisan logo dengan file logo asli
 - [ ] Ubah `demo` menjadi `false`
-- [ ] Sesuaikan `site` dan `base` di `astro.config.mjs` bila memakai domain sendiri
+- [ ] Bila domain berganti, ubah `site` di `astro.config.mjs`. `base` biarkan saja; hasil build jalan di github.io maupun domain sendiri
 
 ## Foto destinasi
 
