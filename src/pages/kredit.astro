@@ -1,0 +1,12 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import { destinasi } from '../data.js';
+import kredit from '../kredit.json';
+const nama = (s) => destinasi.find((d) => d.slug === s)?.nama ?? s;
+---
+<Dasar judul="Kredit foto" ket="Sumber dan lisensi foto di situs BossTrans.">
+  <section class="sisi judul"><h1>Kredit foto</h1><p>Foto destinasi bukan dokumentasi trip kami. Terima kasih kepada para fotografernya.</p></section>
+  <section class="pita sisi sampingan"><div><h2>Wikimedia Commons</h2><p class="redup" style="margin-top:16px">Semua foto dipotong dan diperkecil.</p></div>
+    <ul class="kredit">{kredit.map((k) => <li><b>{nama(k.slug)}</b><br><a href={k.page}>{k.judul}</a> oleh {k.by}, {k.lurl ? <a href={k.lurl}>{k.lic}</a> : k.lic}</li>)}</ul></section>
+  <section class="pita sisi sampingan kabut"><h2>Unsplash</h2><p>Foto Bromo, Bali, Nusa Penida, Labuan Bajo, Yogyakarta, Raja Ampat, rombongan, dan acara berasal dari <a href="https://unsplash.com/license">Unsplash</a>.</p></section>
+</Dasar>

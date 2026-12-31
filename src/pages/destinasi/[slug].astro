@@ -1,22 +1,19 @@
 ---
 import Dasar from '../../layouts/Dasar.astro';
+import Rel from '../../components/Rel.astro';
 import { destinasi, u } from '../../data.js';
 export const getStaticPaths = () => destinasi.map((d) => ({ params: { slug: d.slug }, props: { d } }));
 const { d } = Astro.props;
 ---
-<Dasar atasFoto judul={`Wisata ${d.nama}`} ket={`${d.ringkas} Paket rombongan ${d.nama} dari Pasuruan, Sidoarjo, dan Surabaya.`}>
-  <section class="hero kecil sisi"><img src={u(`img/${d.slug}.webp`)} alt={`Pemandangan ${d.nama}`} width="1200" height="900" fetchpriority="high" style={`view-transition-name:foto-${d.slug}`}><h1>{d.nama}</h1><p>{d.ringkas}</p></section>
-  <section class="pita sampingan">
-    <div class="isi" style="align-content:start">
-      <h2>Sekilas</h2>
-      <p><b>Wilayah</b><br>{d.wilayah}</p><p><b>Lama perjalanan</b><br>{d.durasi}</p><p><b>Cocok untuk</b><br>{d.cocok}</p><p><b>Yang perlu dibawa</b><br>{d.bawa}</p>
-      <a class="tombol" href={u(`penawaran/?tujuan=${encodeURIComponent(d.nama)}`)}>Minta penawaran {d.nama}</a>
-    </div>
-    <div>
-      <h2 style="margin-bottom:20px">Contoh rundown</h2>
-      <ol class="jadwal">{d.rundown.map(([w, k]) => <li><b>{w}</b><span>{k}</span></li>)}</ol>
-      <h2 style="margin:44px 0 12px">Tempat yang bisa dikunjungi</h2>
-      <ul class="butir">{d.tempat.map((t) => <li>{t}</li>)}</ul>
-    </div>
+<Dasar judul={`Wisata ${d.nama}`} ket={`${d.ringkas} Paket rombongan ${d.nama} dari Pasuruan, Sidoarjo, dan Surabaya.`}>
+  <section class="hero tinggi sisi"><img src={u(`img/${d.slug}-l.webp`)} alt={`Pemandangan ${d.nama}`} width="1920" height="1200" fetchpriority="high" style={`view-transition-name:foto-${d.slug}`}><h1>{d.nama}</h1><p>{d.ringkas}</p></section>
+  <section class="hijau sisi fakta">
+    <dl><div><dt>Wilayah</dt><dd>{d.wilayah}</dd></div><div><dt>Lama perjalanan</dt><dd>{d.durasi}</dd></div><div><dt>Cocok untuk</dt><dd>{d.cocok}</dd></div></dl>
+    <a class="tombol" href={u(`penawaran/?tujuan=${encodeURIComponent(d.nama)}`)}>Minta penawaran</a>
   </section>
+  <section class="pita sisi sampingan"><div><h2>Contoh rundown</h2><p class="redup" style="margin-top:16px">Titik awal untuk dibicarakan. Urutan dan lamanya mengikuti rombongan Anda.</p></div>
+    <ol class="jadwal">{d.rundown.map(([w, k]) => <li><b>{w}</b><span>{k}</span></li>)}</ol></section>
+  <section class="pita sisi sampingan kabut"><div><h2>Yang bisa dikunjungi</h2></div>
+    <div><ul class="deret">{d.tempat.map((t) => <li>{t}</li>)}</ul><p style="margin-top:32px"><b>Yang perlu dibawa.</b> {d.bawa}</p></div></section>
+  <section class="pita rapat-kanan"><div class="kepala sisi"><h2>Destinasi lain</h2><a class="tautan" href={u('destinasi/')}>Lihat semua</a></div><Rel kecuali={d.slug} batas={8} /></section>
 </Dasar>

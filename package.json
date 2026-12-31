@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^6.0.2",
+    "@fontsource/marcellus": "^6.0.0",
     "astro": "^7.5.5"
   }
 }

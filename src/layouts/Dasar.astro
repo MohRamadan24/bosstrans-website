@@ -1,8 +1,9 @@
 ---
 import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource/marcellus/latin-400.css';
 import '../style.css';
 import { situs, u, wa } from '../data.js';
-const { judul, ket, atasFoto = false } = Astro.props;
+const { judul, ket } = Astro.props;
 const menu = [['destinasi/', 'Destinasi'], ['rombongan/', 'Gathering & rombongan'], ['open-trip/', 'Open trip'], ['sewa-kendaraan/', 'Sewa kendaraan'], ['tentang/', 'Tentang']];
 const kini = (p) => Astro.url.pathname.startsWith(u(p)) ? 'page' : undefined;
 const kanon = new URL(Astro.url.pathname, Astro.site);
@@ -16,11 +17,11 @@ const penuh = judul ? `${judul} | BossTrans` : 'BossTrans | Tour, gathering, dan
   {situs.demo && <meta name="robots" content="noindex">}
   <link rel="canonical" href={kanon}><link rel="icon" type="image/svg+xml" href={u('favicon.svg')}>
   <meta property="og:title" content={penuh}><meta property="og:description" content={ket}><meta property="og:type" content="website">
-  <meta property="og:image" content={new URL(u('img/bromo.webp'), Astro.site)}><meta name="theme-color" content="#24463a">
+  <meta property="og:image" content={new URL(u('img/bromo-m.webp'), Astro.site)}><meta name="theme-color" content="#24463a">
 </head>
 <body>
   {situs.demo && <div class="demo sisi"><p>Situs demo: harga, jadwal, dan kapasitas masih contoh.</p></div>}
-  <header class:list={["atas sisi", atasFoto && "bening"]}>
+  <header class="atas sisi">
     <a class="merek" href={u()}>BOSS<span>TRANS</span></a>
     <nav class="lebar" aria-label="Utama">{menu.map(([p, n]) => <a href={u(p)} aria-current={kini(p)}>{n}</a>)}</nav>
     <a class="tombol" href={u('penawaran/')}>Minta penawaran</a>
@@ -33,7 +34,7 @@ const penuh = judul ? `${judul} | BossTrans` : 'BossTrans | Tour, gathering, dan
       <ul>{menu.map(([p, n]) => <li><a href={u(p)}>{n}</a></li>)}</ul>
       <ul><li><a href={u('penawaran/')}>Minta penawaran</a></li><li><a href={wa('Halo BossTrans, saya mau bertanya.')} target="_blank" rel="noopener">WhatsApp</a></li><li><a href={situs.instagram} target="_blank" rel="noopener">Instagram</a></li></ul>
     </div>
-    <p class="kaki sumber">Foto destinasi dari Unsplash.</p>
+    <p class="kaki sumber"><a href={u('kredit/')}>Kredit foto</a></p>
   </footer>
   <script>
     // Kepala halaman tembus pandang di atas foto, lalu padat setelah digulir.
@@ -42,16 +43,16 @@ const penuh = judul ? `${judul} | BossTrans` : 'BossTrans | Tour, gathering, dan
     addEventListener('scroll', cek, { passive: true });
     cek();
 
-    // Bagian di bawah layar pertama muncul halus sekali saja.
-    if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
+    // Yang dipantau pembungkusnya, karena foto yang masih terpotong penuh dianggap tidak terlihat.
+    // Foto tersingkap sekali saat pertama terlihat. Teks tidak pernah disembunyikan.
+    if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
       const pantau = new IntersectionObserver((daftar) => {
-        for (const d of daftar) if (d.isIntersecting) { d.target.classList.add('tampak'); pantau.unobserve(d.target); }
-      }, { rootMargin: '0px 0px -8% 0px' });
-      document.querySelectorAll<HTMLElement>('.kepala, .mozaik a, .dua > *, .trip li, .unit li, .langkah > *, .sampingan > *').forEach((el) => {
+        for (const d of daftar) if (d.isIntersecting) { (d.target.matches('.belah') ? d.target : d.target.querySelector('.bingkai'))!.classList.add('tampak'); pantau.unobserve(d.target); }
+      }, { rootMargin: '0px 0px -6% 0px' });
+      document.querySelectorAll<HTMLElement>('.bingkai, .belah').forEach((el) => {
         if (el.getBoundingClientRect().top < innerHeight) return;
-        el.style.setProperty('--urut', String(Math.min(3, [...el.parentElement!.children].indexOf(el) % 4)));
         el.classList.add('nanti');
-        pantau.observe(el);
+        pantau.observe(el.matches('.belah') ? el : el.parentElement!);
       });
     }
   </script>

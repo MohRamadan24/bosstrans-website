@@ -1,0 +1,25 @@
+---
+// Deretan destinasi yang digeser mendatar, sampai ke tepi layar.
+import { destinasi, u } from '../data.js';
+const { kecuali = '', batas = 99 } = Astro.props;
+const isi = destinasi.filter((d) => d.slug !== kecuali).slice(0, batas);
+---
+<div class="rel-luar">
+  <ul class="rel" tabindex="0" aria-label="Destinasi, geser ke samping">
+    {isi.map((d) => <li><a href={u(`destinasi/${d.slug}/`)}>
+      <span class="bingkai"><img src={u(`img/${d.slug}-m.webp`)} alt="" width="1200" height="900" loading="lazy"></span>
+      <b>{d.nama}</b><small>{d.wilayah}, {d.durasi}</small>
+    </a></li>)}
+  </ul>
+  <div class="rel-tombol"><button type="button" data-a="-1" aria-label="Geser ke kiri"><svg viewBox="0 0 24 24" width="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button type="button" data-a="1" aria-label="Geser ke kanan"><svg viewBox="0 0 24 24" width="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.rel-luar').forEach((luar) => {
+    const rel = luar.querySelector<HTMLElement>('.rel')!;
+    const tombol = [...luar.querySelectorAll<HTMLButtonElement>('.rel-tombol button')];
+    const cek = () => { tombol[0].disabled = rel.scrollLeft < 8; tombol[1].disabled = rel.scrollLeft + rel.clientWidth > rel.scrollWidth - 8; };
+    tombol.forEach((b) => b.addEventListener('click', () => rel.scrollBy({ left: +b.dataset.a! * rel.clientWidth * 0.7, behavior: 'smooth' })));
+    rel.addEventListener('scroll', cek, { passive: true });
+    cek();
+  });
+</script>

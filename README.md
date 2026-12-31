@@ -19,3 +19,7 @@ Harga, jadwal open trip, armada, destinasi, dan FAQ ada di `src/data.js`. Foto a
 - [ ] Ganti tulisan logo dengan file logo asli
 - [ ] Ubah `demo` menjadi `false`
 - [ ] Sesuaikan `site` dan `base` di `astro.config.mjs` bila memakai domain sendiri
+
+## Foto destinasi
+
+Setiap destinasi di `src/data.js` butuh tiga ukuran di `public/img/`: `<slug>-l.webp` (1920x1200), `<slug>-m.webp` (1200x900), dan `<slug>-s.webp` (480x600). Foto berlisensi Creative Commons wajib dicatat di `src/kredit.json`; hapus catatannya kalau fotonya sudah diganti foto sendiri.

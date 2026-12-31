@@ -1,0 +1,87 @@
+---
+// Pembuka beranda: foto berikutnya membesar dari kartunya sampai memenuhi layar.
+import { destinasi, u } from '../data.js';
+const { pilih } = Astro.props;
+const isi = pilih.map((s) => destinasi.find((d) => d.slug === s)).filter(Boolean);
+---
+<section class="buka" aria-labelledby="judul-buka">
+  <div class="layar" aria-hidden="true">
+    {isi.map((d, i) => <div class:list={['foto', i === 0 && 'kini']}>
+      <img src={i ? undefined : u(`img/${d.slug}-l.webp`)} data-src={i ? u(`img/${d.slug}-l.webp`) : undefined} alt="" width="1920" height="1200" fetchpriority={i ? 'low' : 'high'}>
+    </div>)}
+  </div>
+  <div class="teks sisi">
+    <h1 id="judul-buka">Gathering dan liburan rombongan, tinggal berangkat</h1>
+    <div class="aksi"><a class="tombol" href={u('penawaran/')}>Minta penawaran</a><a class="tautan" href={u('destinasi/')}>Lihat semua destinasi</a></div>
+  </div>
+  <div class="bawah sisi">
+    <a class="tempat" href={u(`destinasi/${isi[0].slug}/`)}><b>{isi[0].nama}</b><span>{isi[0].wilayah}</span></a>
+    <div class="kartu" role="group" aria-label="Pilih foto destinasi">
+      {isi.map((d, i) => <button type="button" data-i={i} data-slug={d.slug} data-nama={d.nama} data-wilayah={d.wilayah} aria-label={d.nama} aria-pressed={i === 0 ? 'true' : 'false'}><img src={u(`img/${d.slug}-s.webp`)} alt="" width="480" height="600"><span>{d.nama}</span><i></i></button>)}
+    </div>
+    <button type="button" class="jeda" aria-label="Jeda pergantian foto"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="pj" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/><path class="pm" d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button>
+  </div>
+</section>
+<script>
+  const buka = document.querySelector<HTMLElement>('.buka')!;
+  const foto = [...buka.querySelectorAll<HTMLElement>('.foto')];
+  const kartu = [...buka.querySelectorAll<HTMLButtonElement>('.kartu button')];
+  const rel = buka.querySelector<HTMLElement>('.kartu')!;
+  const tempat = buka.querySelector<HTMLAnchorElement>('.tempat')!;
+  const tombolJeda = buka.querySelector<HTMLButtonElement>('.jeda')!;
+  const gerak = matchMedia('(prefers-reduced-motion: no-preference)');
+  const LAMA = 6500;
+  const dasar = tempat.getAttribute('href')!.replace(/[^/]+\/$/, '');
+  let kini = 0, sibuk = false, jeda = !gerak.matches, tahan = false, terlihat = true, sisa = LAMA, akhir = 0, antre = -1;
+
+  const tandai = () => { buka.classList.toggle('berhenti', jeda || tahan); tombolJeda.setAttribute('aria-label', jeda ? 'Putar pergantian foto' : 'Jeda pergantian foto'); buka.classList.toggle('dijeda', jeda); };
+  // Foto besar dimuat satu per satu, tepat sebelum dibutuhkan.
+  const muat = (i: number) => { const g = foto[i].querySelector('img')!; if (g.dataset.src) { g.src = g.dataset.src; delete g.dataset.src; } };
+  addEventListener('load', () => muat(1));
+  const ke = async (i: number) => {
+    if (sibuk) { antre = i; return; }
+    if (i === kini) return;
+    sibuk = true;
+    const lama = foto[kini], baru = foto[i], k = kartu[i];
+    const img = baru.querySelector('img')!;
+    muat(i);
+    await img.decode().catch(() => {});
+    const a = k.getBoundingClientRect(), s = buka.getBoundingClientRect();
+    kartu.forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
+    baru.classList.add('datang');
+    const teks = [{ opacity: 0, transform: 'translateY(40%)' }, { opacity: 1, transform: 'none' }];
+    tempat.querySelector('b')!.textContent = k.dataset.nama!;
+    tempat.querySelector('span')!.textContent = k.dataset.wilayah!;
+    tempat.href = `${dasar}${k.dataset.slug}/`;
+    if (gerak.matches) {
+      const opsi = { duration: 1300, easing: 'cubic-bezier(.7,0,.12,1)' };
+      tempat.querySelector('b')!.animate(teks, { duration: 900, delay: 350, easing: 'cubic-bezier(.2,.7,.15,1)', fill: 'backwards' });
+      lama.querySelector('img')!.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.06)' }], opsi);
+      img.animate([{ transform: 'scale(1.25)' }, { transform: 'scale(1)' }], opsi);
+      await baru.animate([
+        { clipPath: `inset(${a.top - s.top}px ${s.right - a.right}px ${s.bottom - a.bottom}px ${a.left - s.left}px)` },
+        { clipPath: 'inset(0px 0px 0px 0px)' },
+      ], opsi).finished;
+    }
+    lama.classList.remove('kini'); baru.classList.remove('datang'); baru.classList.add('kini');
+    kini = i; sibuk = false; muat((i + 1) % foto.length); sisa = LAMA;
+    rel.scrollTo({ left: kartu[(i + 1) % kartu.length].offsetLeft - 16, behavior: gerak.matches ? 'smooth' : 'auto' });
+    if (antre >= 0) { const n = antre; antre = -1; ke(n); }
+  };
+  kartu.forEach((k, i) => k.addEventListener('click', () => ke(i)));
+  tombolJeda.addEventListener('click', () => { jeda = !jeda; tandai(); });
+  buka.querySelector('.bawah')!.addEventListener('focusin', (e) => { tahan = (e.target as HTMLElement).matches(':focus-visible'); tandai(); });
+  buka.querySelector('.bawah')!.addEventListener('focusout', () => { tahan = false; tandai(); });
+  new IntersectionObserver(([e]) => { terlihat = e.isIntersecting; }, { threshold: 0.3 }).observe(buka);
+  const detak = (t: number) => {
+    const d = Math.min(100, t - akhir); akhir = t;
+    if (!jeda && !tahan && terlihat && !sibuk) {
+      sisa -= d;
+      buka.style.setProperty('--maju', String(1 - Math.max(0, sisa) / LAMA));
+      if (sisa <= 0) ke((kini + 1) % foto.length);
+    }
+    requestAnimationFrame(detak);
+  };
+  tandai();
+  requestAnimationFrame(detak);
+</script>

@@ -1,15 +1,15 @@
 ---
-import Punggung from '../components/Punggung.astro';
 import Dasar from '../layouts/Dasar.astro';
+import Penutup from '../components/Penutup.astro';
 import { faq, situs, u, wa } from '../data.js';
 ---
 <Dasar judul="Tentang" ket="Tentang BossTrans, layanan tour, travel, dan sewa kendaraan di Pasuruan, Sidoarjo, dan Surabaya.">
-  <section class="sisi hijau judul"><h1>Full trip, full senyum, Bossku</h1><p>{situs.pt} melayani perjalanan rombongan dari Pasuruan, Sidoarjo, dan Surabaya.</p><Punggung /></section>
-  <section class="pita dua">
-    <div class="isi"><h2>Yang kami kerjakan</h2><ul class="butir"><li>Gathering kantor</li><li>Paket wisata</li><li>Open trip</li><li>Sewa mobil</li><li>Sewa bus</li><li>Sopir</li></ul>
-    <div class="aksi"><a class="tombol" href={wa('Halo BossTrans, saya mau bertanya.')} target="_blank" rel="noopener">Tanya lewat WhatsApp</a></div>
-    <a class="tautan" href={situs.instagram} target="_blank" rel="noopener">Lihat dokumentasi trip di Instagram</a></div>
-    <img src={u('img/bromo.webp')} alt="Gunung Bromo dan Batok di pagi hari" width="1200" height="900" loading="lazy">
+  <section class="hero tinggi sisi"><img src={u('img/bromo-l.webp')} alt="Gunung Bromo dan Semeru di atas kabut pagi" width="1920" height="1200" fetchpriority="high"><h1>Full trip, full senyum, Bossku</h1><p>{situs.pt} melayani perjalanan rombongan dari Pasuruan, Sidoarjo, dan Surabaya.</p></section>
+  <section class="pita sisi sampingan">
+    <h2>Yang kami kerjakan</h2>
+    <div><ul class="deret"><li>Gathering kantor</li><li>paket wisata</li><li>open trip</li><li>sewa mobil</li><li>sewa bus</li><li>sopir</li></ul>
+    <div class="aksi" style="margin-top:36px"><a class="tombol" href={wa('Halo BossTrans, saya mau bertanya.')} target="_blank" rel="noopener">Tanya lewat WhatsApp</a><a class="tautan" href={situs.instagram} target="_blank" rel="noopener">Lihat trip kami di Instagram</a></div></div>
   </section>
-  <section class="pita kabut sampingan"><h2>Yang sering ditanyakan</h2><div class="tanya">{faq.map(([t, j]) => <details><summary>{t}</summary><p>{j}</p></details>)}</div></section>
+  <section class="pita sisi kabut sampingan"><h2>Yang sering ditanyakan</h2><div class="tanya">{faq.map(([t, j]) => <details name="tanya"><summary>{t}</summary><p>{j}</p></details>)}</div></section>
+  <Penutup foto="yogyakarta" />
 </Dasar>

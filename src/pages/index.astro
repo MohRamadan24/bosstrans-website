@@ -1,44 +1,42 @@
 ---
 import Dasar from '../layouts/Dasar.astro';
+import Panggung from '../components/Panggung.astro';
 import Pilih from '../components/Pilih.astro';
-import Kartu from '../components/Kartu.astro';
+import Rel from '../components/Rel.astro';
 import Trip from '../components/Trip.astro';
 import Perjalanan from '../components/Perjalanan.astro';
-import { faq, u } from '../data.js';
+import Penutup from '../components/Penutup.astro';
+import { faq, destinasi, u } from '../data.js';
 ---
-<Dasar atasFoto ket="Gathering kantor, wisata rombongan, open trip, dan sewa kendaraan dari Pasuruan, Sidoarjo, dan Surabaya.">
-  <section class="hero utama sisi">
-    <picture><source media="(max-width:700px)" srcset={u('img/hero-m.webp')}><img src={u('img/hero.webp')} alt="Gunung Bromo dan Semeru di atas lautan kabut saat pagi" width="2000" height="1200" fetchpriority="high"></picture>
-    <div class="fajar" aria-hidden="true"></div><div class="halimun" aria-hidden="true"></div><div class="halimun dua-k" aria-hidden="true"></div>
-    <h1><span>Gathering dan liburan</span> <span>rombongan, tinggal berangkat</span></h1>
-    <p>Kendaraan, penginapan, sampai susunan acara kami siapkan. Berangkat dari Pasuruan, Sidoarjo, dan Surabaya.</p>
-    <div class="aksi"><a class="tombol" href={u('penawaran/')}>Minta penawaran</a><a class="tombol garis" href={u('destinasi/')}>Lihat destinasi</a></div>
-  </section>
-  <div class="sisi"><Pilih kelas="angkat" /></div>
+<Dasar ket="Gathering kantor, wisata rombongan, open trip, dan sewa kendaraan dari Pasuruan, Sidoarjo, dan Surabaya.">
+  <Panggung pilih={['bromo', 'bali', 'ijen', 'labuan-bajo', 'raja-ampat', 'yogyakarta']} />
 
-  <section class="pita">
-    <div class="kepala"><h2>Mau dibawa ke mana rombongannya?</h2><p class="redup">Dari Bromo yang bisa ditempuh semalam sampai Raja Ampat yang perlu disiapkan jauh hari.</p></div>
-    <Kartu />
+  <section class="pita sisi pembuka"><p class="ujar">Kami mengurus kendaraan, penginapan, sampai susunan acara. Rombongan Anda tinggal naik dari Pasuruan, Sidoarjo, atau Surabaya.</p></section>
+  <Pilih />
+
+  <section class="pita rapat-kanan">
+    <div class="kepala sisi"><h2>Mau dibawa ke mana rombongannya?</h2><a class="tautan" href={u('destinasi/')}>Lihat {destinasi.length} destinasi</a></div>
+    <Rel batas={12} />
   </section>
 
-  <section class="pita hijau"><div class="dua">
+  <section class="belah hijau">
     <img src={u('img/rombongan.webp')} alt="Rombongan duduk berangkulan menikmati pemandangan" width="1400" height="1000" loading="lazy">
-    <div class="isi"><h2>Panitia ikut liburan juga</h2>
-      <p>Gathering kantor biasanya melelahkan bagi yang mengurusnya. Serahkan bagian ini kepada kami, dan pilih hanya yang dibutuhkan.</p>
-      <ul class="butir"><li>Transportasi</li><li>Hotel atau vila</li><li>Makan rombongan</li><li>Team building</li><li>Gala dinner</li><li>Dokumentasi</li></ul>
-      <a class="tombol" href={u('rombongan/')}>Lihat paket gathering</a></div>
-  </div></section>
+    <div><h2>Panitia ikut liburan juga</h2>
+      <p>Gathering kantor biasanya melelahkan bagi yang mengurusnya. Serahkan kepada kami, dan pilih hanya yang dibutuhkan.</p>
+      <ul class="deret"><li>Transportasi</li><li>hotel atau vila</li><li>makan rombongan</li><li>team building</li><li>gala dinner</li><li>dokumentasi</li></ul>
+      <a class="tautan" href={u('rombongan/')}>Lihat paket gathering</a></div>
+  </section>
 
-  <section class="pita">
-    <div class="kepala"><h2>Open trip terdekat</h2><p class="redup">Berangkat sendiri atau berdua pun bisa. Gabung dengan peserta lain.</p></div>
+  <section class="pita sisi">
+    <div class="kepala"><h2>Open trip terdekat</h2><a class="tautan" href={u('open-trip/')}>Semua jadwal</a></div>
     <Trip batas={3} />
-    <p style="margin-top:18px"><a class="tautan" href={u('open-trip/')}>Semua jadwal open trip</a></p>
   </section>
 
   <Perjalanan />
 
-  <section class="pita sampingan">
-    <div class="isi" style="align-content:start"><h2>Yang sering ditanyakan</h2><a class="tautan" href={u('penawaran/')}>Tanya hal lain</a></div>
-    <div class="tanya">{faq.map(([t, j]) => <details><summary>{t}</summary><p>{j}</p></details>)}</div>
+  <section class="pita sisi sampingan">
+    <h2>Yang sering ditanyakan</h2>
+    <div class="tanya">{faq.map(([t, j]) => <details name="tanya"><summary>{t}</summary><p>{j}</p></details>)}</div>
   </section>
+  <Penutup />
 </Dasar>

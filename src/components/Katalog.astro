@@ -1,0 +1,25 @@
+---
+import { destinasi, daerah, u } from '../data.js';
+---
+<div class="saring" role="group" aria-label="Saring menurut daerah">
+  {['Semua', ...daerah].map((n, i) => <button type="button" data-n={n} aria-pressed={i ? 'false' : 'true'}>{n}<sup>{i ? destinasi.filter((d) => d.daerah === n).length : destinasi.length}</sup></button>)}
+</div>
+<ul class="katalog">
+  {destinasi.map((d, i) => <li data-daerah={d.daerah} data-k={i % 7}><a href={u(`destinasi/${d.slug}/`)}>
+    <span class="bingkai"><img src={u(`img/${d.slug}-m.webp`)} alt="" width="1200" height="900" loading={i < 2 ? 'eager' : 'lazy'} style={`view-transition-name:foto-${d.slug}`}></span>
+    <b>{d.nama}</b><small>{d.wilayah}, {d.durasi}</small><p>{d.ringkas}</p>
+  </a></li>)}
+</ul>
+<script>
+  const tombol = [...document.querySelectorAll<HTMLButtonElement>('.saring button')];
+  const butir = [...document.querySelectorAll<HTMLElement>('.katalog li')];
+  const saring = (n: string) => {
+    let i = 0;
+    tombol.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.n === n)));
+    for (const li of butir) { li.hidden = n !== 'Semua' && li.dataset.daerah !== n; if (!li.hidden) li.dataset.k = String(i++ % 7); }
+  };
+  tombol.forEach((b) => b.addEventListener('click', () => {
+    const d = document as any;
+    if (d.startViewTransition) d.startViewTransition(() => saring(b.dataset.n!)); else saring(b.dataset.n!);
+  }));
+</script>

@@ -1,20 +1,21 @@
 ---
-import Punggung from '../components/Punggung.astro';
 import Dasar from '../layouts/Dasar.astro';
 import Pilih from '../components/Pilih.astro';
+import Penutup from '../components/Penutup.astro';
 import Kendaraan from '../components/Kendaraan.astro';
 import { armada, rp, u } from '../data.js';
 ---
 <Dasar judul="Sewa mobil, Hiace, Elf, dan bus" ket="Sewa mobil, Hiace, Elf, dan bus pariwisata di Pasuruan, Sidoarjo, dan Surabaya.">
-  <section class="sisi hijau judul"><h1>Sewa kendaraan</h1><p>Dari mobil keluarga sampai bus besar, untuk wisata, dinas, dan acara.</p><Punggung /></section>
-  <section class="pita">
+  <section class="sisi judul"><h1>Sewa kendaraan</h1><p>Dari mobil keluarga sampai bus besar, untuk wisata, dinas, dan acara.</p></section>
+  <Pilih />
+  <section class="pita sisi">
     <ul class="unit">{armada.map((a) => <li>
-      <Kendaraan unit={a} />
+      <div class="gbr" style={`--p:${a.p / 480}`}><Kendaraan unit={a} /></div>
       <div><h3>{a.nama}</h3><p class="redup">{a.contoh}. {a.untuk}.</p></div>
       <div><span class="harga">{rp(a.harga)}</span><p class="redup">per hari, sampai {a.maks} penumpang</p></div>
-      <a class="tombol" href={u(`penawaran/?layanan=${encodeURIComponent('Sewa kendaraan')}&kendaraan=${encodeURIComponent(a.nama)}`)}>Sewa</a>
+      <a class="tautan" href={u(`penawaran/?layanan=${encodeURIComponent('Sewa kendaraan')}&kendaraan=${encodeURIComponent(a.nama)}`)}>Sewa {a.nama.toLowerCase().replace('hiace', 'Hiace').replace('elf', 'Elf')}</a>
     </li>)}</ul>
-    <p class="redup" style="margin-top:20px">Gambar adalah ilustrasi. Harga akhir tergantung rute dan lama sewa. Tanyakan apakah sopir, BBM, tol, dan parkir sudah termasuk.</p>
+    <p class="redup" style="margin-top:28px">Gambar adalah ilustrasi. Harga akhir tergantung rute dan lama sewa. Tanyakan apakah sopir, BBM, tol, dan parkir sudah termasuk.</p>
   </section>
-  <section class="pita kabut"><Pilih /></section>
+  <Penutup foto="baluran" />
 </Dasar>

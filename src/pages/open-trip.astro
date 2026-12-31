@@ -1,11 +1,10 @@
 ---
-import Punggung from '../components/Punggung.astro';
 import Dasar from '../layouts/Dasar.astro';
 import Trip from '../components/Trip.astro';
-import { u } from '../data.js';
+import Penutup from '../components/Penutup.astro';
 ---
 <Dasar judul="Jadwal open trip" ket="Jadwal, harga per orang, dan sisa kursi open trip dari Surabaya, Sidoarjo, dan Pasuruan.">
-  <section class="sisi hijau judul"><h1>Jadwal open trip</h1><p>Pilih tanggal, bayar per orang, berangkat bersama peserta lain.</p><Punggung /></section>
-  <section class="pita"><Trip /></section>
-  <section class="pita kabut"><div class="isi"><h2>Tanggalnya tidak cocok?</h2><p>Kalau sudah punya teman serombongan, tanggal dan tujuannya bisa Anda tentukan sendiri.</p><a class="tombol" href={u('penawaran/')}>Buat trip sendiri</a></div></section>
+  <section class="sisi judul"><h1>Jadwal open trip</h1><p>Pilih tanggal, bayar per orang, berangkat bersama peserta lain.</p></section>
+  <section class="pita sisi"><Trip /></section>
+  <Penutup foto="nusa-penida" judul="Tanggalnya tidak cocok?" teks="Kalau sudah punya teman serombongan, tanggal dan tujuannya bisa Anda tentukan sendiri." />
 </Dasar>
