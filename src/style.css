@@ -166,7 +166,7 @@ header.bening:not(.padat):not(:has(details[open])){background:none}
 .panggung li{position:relative;padding-top:18px;display:grid;gap:8px;align-content:start;transition:opacity .5s}
 .panggung li::before,.panggung li::after{content:'';position:absolute;inset:0 0 auto;height:3px;background:#ffffff30}
 .panggung li::after{background:var(--emas);transform-origin:0 50%;transform:scaleX(clamp(0,calc(var(--p)*4 - var(--i)),1))}
-.hidup{height:340vh}.hidup .panggung{position:sticky;top:0;height:100svh}
+.hidup{height:420vh}.hidup .panggung{position:sticky;top:0;height:100svh}
 .hidup li:not(.aktif){opacity:.62}
 
 .jejer svg{transition:opacity .45s}

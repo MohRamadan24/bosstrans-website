@@ -48,7 +48,8 @@ const bintang = Array.from({ length: 60 }, (_, i) => [(acak() * 100).toFixed(1),
   let kini = 0, bingkai = 0;
   const tujuan = () => {
     const r = jalan.getBoundingClientRect();
-    return Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+    // Bus tiba di 75% gulir; sisanya menahan adegan "Berangkat" sebelum lanjut ke bawah.
+    return Math.min(1, Math.max(0, -r.top / (r.height - innerHeight) / 0.75));
   };
   const gambar = () => {
     const t = tujuan();
