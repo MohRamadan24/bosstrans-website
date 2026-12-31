@@ -51,7 +51,8 @@ nav.lebar a:hover,nav.lebar a[aria-current]{background-size:calc(100% - 22px) 1.
 .buka .teks{padding-top:clamp(88px,16svh,170px)}
 .buka h1{max-width:13ch}.buka .teks p{max-width:44ch;margin-top:clamp(12px,2.2svh,20px)}
 .buka .aksi{margin-top:clamp(16px,3svh,30px)}
-.bawah{position:absolute;inset:auto 0 0;display:flex;align-items:end;gap:20px;padding-bottom:clamp(20px,4svh,40px)}
+.bawah>*{pointer-events:auto}
+.bawah{pointer-events:none;position:absolute;inset:auto 0 0;display:flex;align-items:end;gap:20px;padding-bottom:clamp(20px,4svh,40px)}
 .tempat{text-decoration:none;display:grid;flex:0 0 clamp(150px,16vw,240px)}
 .tempat b{font:400 clamp(23px,calc(var(--s)*2.2),34px)/1.15 var(--judul)}.tempat span{font-size:15px}
 .tempat i{height:2px;margin-top:12px;background:linear-gradient(var(--emas),var(--emas)) 0/calc(var(--maju)*100%) 100% no-repeat #ffffff4d}
