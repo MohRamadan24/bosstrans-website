@@ -1,0 +1,50 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import Pilih from '../components/Pilih.astro';
+import Kartu from '../components/Kartu.astro';
+import Trip from '../components/Trip.astro';
+import { faq, u } from '../data.js';
+---
+<Dasar ket="Gathering kantor, wisata rombongan, open trip, dan sewa kendaraan dari Pasuruan, Sidoarjo, dan Surabaya.">
+  <section class="hero sisi">
+    <picture><source media="(max-width:700px)" srcset={u('img/hero-m.webp')}><img src={u('img/hero.webp')} alt="Gunung Bromo dan Semeru di atas lautan kabut saat pagi" width="2000" height="1200" fetchpriority="high"></picture>
+    <h1>Gathering dan liburan rombongan, tinggal berangkat</h1>
+    <p>Kendaraan, penginapan, sampai susunan acara kami siapkan. Berangkat dari Pasuruan, Sidoarjo, dan Surabaya.</p>
+    <div class="aksi"><a class="tombol" href={u('penawaran/')}>Minta penawaran</a><a class="tombol garis" href={u('destinasi/')}>Lihat destinasi</a></div>
+  </section>
+  <div class="sisi"><Pilih kelas="angkat" /></div>
+
+  <section class="pita">
+    <div class="kepala"><h2>Mau dibawa ke mana rombongannya?</h2><p class="redup">Dari Bromo yang bisa ditempuh semalam sampai Raja Ampat yang perlu disiapkan jauh hari.</p></div>
+    <Kartu />
+  </section>
+
+  <section class="pita hijau"><div class="dua">
+    <img src={u('img/rombongan.webp')} alt="Rombongan duduk berangkulan menikmati pemandangan" width="1400" height="1000" loading="lazy">
+    <div class="isi"><h2>Panitia ikut liburan juga</h2>
+      <p>Gathering kantor biasanya melelahkan bagi yang mengurusnya. Serahkan bagian ini kepada kami, dan pilih hanya yang dibutuhkan.</p>
+      <ul class="butir"><li>Transportasi</li><li>Hotel atau vila</li><li>Makan rombongan</li><li>Team building</li><li>Gala dinner</li><li>Dokumentasi</li></ul>
+      <a class="tombol" href={u('rombongan/')}>Lihat paket gathering</a></div>
+  </div></section>
+
+  <section class="pita">
+    <div class="kepala"><h2>Open trip terdekat</h2><p class="redup">Berangkat sendiri atau berdua pun bisa. Gabung dengan peserta lain.</p></div>
+    <Trip batas={3} />
+    <p style="margin-top:18px"><a class="tautan" href={u('open-trip/')}>Semua jadwal open trip</a></p>
+  </section>
+
+  <section class="pita kabut">
+    <div class="kepala"><h2>Dari obrolan sampai berangkat</h2></div>
+    <ol class="langkah">
+      <li><h3>Ceritakan rencananya</h3><p>Tanggal, jumlah orang, dan tujuan. Perkiraan saja cukup.</p></li>
+      <li><h3>Terima penawaran</h3><p>Rincian kendaraan, hotel, acara, dan biaya untuk rombongan Anda.</p></li>
+      <li><h3>Sesuaikan dan kunci</h3><p>Ubah yang perlu diubah, lalu amankan tanggal dengan uang muka.</p></li>
+      <li><h3>Berangkat</h3><p>Rombongan dijemput di titik yang sudah disepakati.</p></li>
+    </ol>
+  </section>
+
+  <section class="pita sampingan">
+    <div class="isi" style="align-content:start"><h2>Yang sering ditanyakan</h2><a class="tautan" href={u('penawaran/')}>Tanya hal lain</a></div>
+    <div class="tanya">{faq.map(([t, j]) => <details><summary>{t}</summary><p>{j}</p></details>)}</div>
+  </section>
+</Dasar>

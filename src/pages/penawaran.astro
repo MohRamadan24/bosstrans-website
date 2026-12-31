@@ -1,0 +1,64 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import { layanan, destinasi, situs } from '../data.js';
+---
+<Dasar judul="Minta penawaran" ket="Kirim rencana perjalanan rombongan dan minta penawaran lewat WhatsApp.">
+  <section class="sisi hijau judul"><h1>Ceritakan rencananya</h1><p>Isi yang sudah pasti saja. Sisanya bisa dibicarakan lewat WhatsApp.</p></section>
+  <section class="pita sampingan">
+    <div class="isi" style="align-content:start"><h2>Setelah formulir dikirim</h2><p>WhatsApp terbuka dengan pesan yang sudah tersusun. Periksa, lalu tekan kirim.</p><p class="redup">Situs ini tidak menyimpan data yang Anda isi.</p></div>
+    <form class="minta" id="minta" novalidate data-wa={situs.whatsapp}>
+      <label>Nama<input id="nama" name="nama" autocomplete="name" required></label>
+      <label>Layanan<select id="layanan" name="layanan" required>{layanan.map((l) => <option>{l}</option>)}</select></label>
+      <label>Perkiraan tanggal<input id="tanggal" name="tanggal" type="date" required></label>
+      <label>Jumlah orang<input id="peserta" name="peserta" type="number" inputmode="numeric" min="1" max="5000" required></label>
+      <label>Tujuan (opsional)<input id="tujuan" name="tujuan" list="daftar" maxlength="100"><datalist id="daftar">{destinasi.map((d) => <option value={d.nama} />)}</datalist></label>
+      <label>Kantor atau instansi (opsional)<input id="instansi" name="instansi" autocomplete="organization" maxlength="100"></label>
+      <label class="penuhi">Catatan (opsional)<textarea id="catatan" name="catatan" rows="4" maxlength="800"></textarea><small>Misalnya titik jemput, kebutuhan hotel, acara, atau kisaran anggaran.</small></label>
+      <button class="tombol penuhi" type="submit">Lanjut ke WhatsApp</button>
+      <div id="siap" hidden tabindex="-1"><h3>Pesan Anda sudah siap</h3><p>WhatsApp tidak terbuka? Pakai tautan ini.</p><pre id="pesan"></pre><a class="tombol" id="buka" target="_blank" rel="noopener">Buka WhatsApp</a></div>
+    </form>
+  </section>
+</Dasar>
+<script>
+  const f = document.getElementById('minta') as HTMLFormElement;
+  const isi = (n: string) => f.elements.namedItem(n) as HTMLInputElement;
+  const q = new URLSearchParams(location.search);
+  const d = new Date();
+  isi('tanggal').min = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const pilihan = [...(isi('layanan') as unknown as HTMLSelectElement).options].map((o) => o.value);
+  if (pilihan.includes(q.get('layanan') || '')) isi('layanan').value = q.get('layanan')!;
+  if (/^\d{1,4}$/.test(q.get('orang') || '')) isi('peserta').value = q.get('orang')!;
+  if (q.get('tujuan')) isi('tujuan').value = q.get('tujuan')!.slice(0, 100);
+  if (q.get('kendaraan')) isi('catatan').value = `Kendaraan: ${q.get('kendaraan')!.slice(0, 60)}`;
+
+  const pesanSalah: Record<string, string> = { nama: 'Tulis nama Anda.', tanggal: 'Pilih tanggal mulai hari ini.', peserta: 'Isi jumlah orang, minimal 1.' };
+  const periksa = (n: string) => {
+    const el = isi(n), ok = el.checkValidity() && el.value.trim() !== '';
+    document.getElementById('salah-' + n)?.remove();
+    el.setAttribute('aria-invalid', String(!ok));
+    if (ok) el.removeAttribute('aria-describedby');
+    else {
+      const s = document.createElement('small');
+      s.id = 'salah-' + n; s.className = 'salah'; s.textContent = pesanSalah[n];
+      el.after(s); el.setAttribute('aria-describedby', s.id);
+    }
+    return ok;
+  };
+  for (const n in pesanSalah) isi(n).addEventListener('input', () => { if (isi(n).getAttribute('aria-invalid') === 'true') periksa(n); });
+
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const salah = Object.keys(pesanSalah).filter((n) => !periksa(n));
+    if (salah.length) return isi(salah[0]).focus();
+    const v = (n: string) => isi(n).value.trim();
+    const tgl = new Intl.DateTimeFormat('id-ID', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(v('tanggal') + 'T00:00:00Z'));
+    const teks = ['Halo BossTrans, saya mau minta penawaran.', '', `Nama: ${v('nama')}`, v('instansi') && `Instansi: ${v('instansi')}`, `Layanan: ${v('layanan')}`, v('tujuan') && `Tujuan: ${v('tujuan')}`, `Tanggal: ${tgl}`, `Jumlah: ${v('peserta')} orang`, v('catatan') && `Catatan: ${v('catatan')}`]
+      .filter((x, i) => x || i === 1).join('\n');
+    const url = `https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(teks)}`;
+    document.getElementById('pesan')!.textContent = teks;
+    (document.getElementById('buka') as HTMLAnchorElement).href = url;
+    const siap = document.getElementById('siap')!;
+    siap.hidden = false; siap.focus();
+    window.open(url, '_blank', 'noopener');
+  });
+</script>

@@ -1,0 +1,40 @@
+---
+import { armada, u } from '../data.js';
+import Kendaraan from './Kendaraan.astro';
+const { kelas = '' } = Astro.props;
+---
+<section class:list={['pilih', kelas]} data-armada={JSON.stringify(armada.map(({ id, nama, maks }) => ({ id, nama, maks })))} data-url={u('penawaran/')}>
+  <div class="atasnya"><label for="orang">Berapa orang yang berangkat?</label><output for="orang" id="jumlah">40 orang</output></div>
+  <input id="orang" type="range" min="2" max="200" value="40">
+  <div class="jejer">{armada.map((a) => <Kendaraan unit={a} />)}</div>
+  <div class="hasil">
+    <p aria-live="polite"><strong id="saran">1 bus besar</strong><span class="redup" id="ket">Muat sampai 50 penumpang.</span></p>
+    <a class="tombol" id="lanjut" href={u('penawaran/?orang=40')}>Minta penawaran</a>
+  </div>
+</section>
+<script>
+  const kotak = document.querySelector<HTMLElement>('.pilih')!;
+  const armada = JSON.parse(kotak.dataset.armada!);
+  const el = (id: string) => document.getElementById(id)!;
+  const geser = el('orang') as HTMLInputElement;
+  const perbarui = () => {
+    const n = +geser.value;
+    const besar = armada[armada.length - 1];
+    const cocok = armada.find((a: any) => n <= a.maks);
+    // Rombongan di atas satu bus: bus besar, sisanya kendaraan terkecil yang muat.
+    const pakai = cocok ? [[1, cocok]] : (() => {
+      const penuh = Math.floor(n / besar.maks), sisa = n % besar.maks;
+      const kecil = sisa ? armada.find((a: any) => sisa <= a.maks) : null;
+      if (!kecil) return [[penuh, besar]];
+      return kecil.id === besar.id ? [[penuh + 1, besar]] : [[penuh, besar], [1, kecil]];
+    })();
+    const muat = pakai.reduce((s: number, [j, a]: any) => s + j * a.maks, 0);
+    el('jumlah').textContent = n + ' orang';
+    el('saran').textContent = pakai.map(([j, a]: any) => `${j} ${a.nama.toLowerCase().replace('hiace', 'Hiace').replace('elf', 'Elf')}`).join(' + ');
+    el('ket').textContent = `Muat sampai ${muat} penumpang.`;
+    (el('lanjut') as HTMLAnchorElement).href = `${kotak.dataset.url}?orang=${n}`;
+    kotak.querySelectorAll('svg').forEach((s) => s.classList.toggle('nyala', pakai.some(([, a]: any) => a.id === s.dataset.id)));
+  };
+  geser.addEventListener('input', perbarui);
+  perbarui();
+</script>

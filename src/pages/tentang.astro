@@ -1,0 +1,14 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import { faq, situs, u, wa } from '../data.js';
+---
+<Dasar judul="Tentang" ket="Tentang BossTrans, layanan tour, travel, dan sewa kendaraan di Pasuruan, Sidoarjo, dan Surabaya.">
+  <section class="sisi hijau judul"><h1>Full trip, full senyum, Bossku</h1><p>{situs.pt} melayani perjalanan rombongan dari Pasuruan, Sidoarjo, dan Surabaya.</p></section>
+  <section class="pita dua">
+    <div class="isi"><h2>Yang kami kerjakan</h2><ul class="butir"><li>Gathering kantor</li><li>Paket wisata</li><li>Open trip</li><li>Sewa mobil</li><li>Sewa bus</li><li>Sopir</li></ul>
+    <div class="aksi"><a class="tombol" href={wa('Halo BossTrans, saya mau bertanya.')} target="_blank" rel="noopener">Tanya lewat WhatsApp</a></div>
+    <a class="tautan" href={situs.instagram} target="_blank" rel="noopener">Lihat dokumentasi trip di Instagram</a></div>
+    <img src={u('img/bromo.webp')} alt="Gunung Bromo dan Batok di pagi hari" width="1200" height="900" loading="lazy">
+  </section>
+  <section class="pita kabut sampingan"><h2>Yang sering ditanyakan</h2><div class="tanya">{faq.map(([t, j]) => <details><summary>{t}</summary><p>{j}</p></details>)}</div></section>
+</Dasar>

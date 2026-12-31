@@ -1,0 +1,7 @@
+---
+import { destinasi, u } from '../data.js';
+---
+<div class="mozaik">{destinasi.map((d) => <a href={u(`destinasi/${d.slug}/`)}>
+  <img src={u(`img/${d.slug}.webp`)} alt="" width="1200" height="900" loading="lazy">
+  <h3>{d.nama}</h3><p>{d.ringkas}</p>
+</a>)}</div>

@@ -1,0 +1,33 @@
+---
+import { trip, rp, wa } from '../data.js';
+const { batas = 99 } = Astro.props;
+const tgl = (s, o) => new Intl.DateTimeFormat('id-ID', { ...o, timeZone: 'UTC' }).format(new Date(s + 'T00:00:00Z'));
+const urut = [...trip].sort((a, b) => a.tgl.localeCompare(b.tgl));
+---
+<ul class="trip" data-batas={batas}>
+  {urut.map((t) => {
+    const sisa = t.kuota - t.terisi;
+    const kapan = tgl(t.tgl, { day: 'numeric', month: 'long', year: 'numeric' });
+    return <li data-tgl={t.tgl}>
+      <time datetime={t.tgl}>{tgl(t.tgl, { day: 'numeric', month: 'short', year: 'numeric' })}<small>{tgl(t.tgl, { weekday: 'long' })}</small></time>
+      <div><b>{t.tujuan}</b><small>{t.lama}, jemput {t.kumpul}</small></div>
+      <div><b>{rp(t.harga)}</b><small>per orang</small></div>
+      <span class:list={['sisa', sisa === 0 ? 'penuh' : sisa <= 8 && 'sedikit']}>{sisa ? `Sisa ${sisa} kursi` : 'Penuh'}</span>
+      {sisa
+        ? <a class="tombol" target="_blank" rel="noopener" href={wa(`Halo BossTrans, saya mau ikut open trip ${t.tujuan} tanggal ${kapan}. Masih ada kursi?`)}>Ikut trip</a>
+        : <a class="tombol garis" target="_blank" rel="noopener" href={wa(`Halo BossTrans, open trip ${t.tujuan} tanggal ${kapan} sudah penuh. Kapan jadwal berikutnya?`)}>Tanya jadwal</a>}
+    </li>;
+  })}
+</ul>
+<p class="redup" id="kosong" hidden>Belum ada jadwal terbuka. Hubungi kami untuk jadwal berikutnya.</p>
+<script>
+  // Sembunyikan trip yang sudah lewat tanpa perlu membangun ulang situs.
+  const d = new Date();
+  const kini = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const daftar = document.querySelector<HTMLElement>('.trip')!;
+  let tampil = 0;
+  for (const li of daftar.querySelectorAll<HTMLElement>('li')) {
+    if (li.dataset.tgl! < kini || tampil >= +daftar.dataset.batas!) li.remove(); else tampil++;
+  }
+  document.getElementById('kosong')!.hidden = tampil > 0;
+</script>

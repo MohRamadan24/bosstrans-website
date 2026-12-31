@@ -1,0 +1,39 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../style.css';
+import { situs, u, wa } from '../data.js';
+const { judul, ket } = Astro.props;
+const menu = [['destinasi/', 'Destinasi'], ['rombongan/', 'Gathering & rombongan'], ['open-trip/', 'Open trip'], ['sewa-kendaraan/', 'Sewa kendaraan'], ['tentang/', 'Tentang']];
+const kini = (p) => Astro.url.pathname.startsWith(u(p)) ? 'page' : undefined;
+const kanon = new URL(Astro.url.pathname, Astro.site);
+const penuh = judul ? `${judul} | BossTrans` : 'BossTrans | Tour, gathering, dan sewa kendaraan';
+---
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width">
+  <title>{penuh}</title><meta name="description" content={ket}>
+  {situs.demo && <meta name="robots" content="noindex">}
+  <link rel="canonical" href={kanon}><link rel="icon" type="image/svg+xml" href={u('favicon.svg')}>
+  <meta property="og:title" content={penuh}><meta property="og:description" content={ket}><meta property="og:type" content="website">
+  <meta property="og:image" content={new URL(u('img/bromo.webp'), Astro.site)}><meta name="theme-color" content="#24463a">
+</head>
+<body>
+  {situs.demo && <div class="demo sisi"><p>Situs demo: harga, jadwal, dan kapasitas masih contoh.</p></div>}
+  <header class="atas sisi">
+    <a class="merek" href={u()}>BOSS<span>TRANS</span></a>
+    <nav class="lebar" aria-label="Utama">{menu.map(([p, n]) => <a href={u(p)} aria-current={kini(p)}>{n}</a>)}</nav>
+    <a class="tombol" href={u('penawaran/')}>Minta penawaran</a>
+    <details><summary>Menu</summary><nav aria-label="Menu ponsel">{menu.map(([p, n]) => <a href={u(p)} aria-current={kini(p)}>{n}</a>)}<a href={u('penawaran/')}>Minta penawaran</a></nav></details>
+  </header>
+  <main><slot /></main>
+  <footer class="sisi">
+    <div class="kol">
+      <div class="isi"><span class="merek">BOSS<span>TRANS</span></span><p>{situs.pt}. Berangkat dari Pasuruan, Sidoarjo, dan Surabaya.</p></div>
+      <ul>{menu.map(([p, n]) => <li><a href={u(p)}>{n}</a></li>)}</ul>
+      <ul><li><a href={u('penawaran/')}>Minta penawaran</a></li><li><a href={wa('Halo BossTrans, saya mau bertanya.')} target="_blank" rel="noopener">WhatsApp</a></li><li><a href={situs.instagram} target="_blank" rel="noopener">Instagram</a></li></ul>
+    </div>
+    <p class="kaki sumber">Foto destinasi dari Unsplash.</p>
+  </footer>
+</body>
+</html>

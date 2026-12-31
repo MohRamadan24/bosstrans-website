@@ -1,0 +1,39 @@
+---
+// Ilustrasi armada, digambar sebanding dengan panjang aslinya.
+const { unit } = Astro.props;
+const { id, p, t } = unit;
+const r = id === 'mpv' ? 15 : id === 'big' ? 20 : 17;
+const alas = t - r;               // garis bawah bodi
+const roda = id === 'mpv' ? [36, p - 36] : id === 'big' ? [88, 132, p - 74] : [p * 0.2, p - 44];
+const van = id === 'hiace' || id === 'elf';
+const bus = id === 'medium' || id === 'big';
+const jendelaAtas = t * 0.17;
+const jendelaTinggi = t * (bus ? 0.36 : 0.32);
+const jumlah = id === 'big' ? 7 : id === 'medium' ? 5 : id === 'elf' ? 4 : 3;
+const awal = 10;
+const akhir = p - (bus ? 56 : 66);
+const lebar = (akhir - awal) / jumlah;
+---
+<svg data-id={id} viewBox={`0 0 ${p} ${t}`} style={`flex:${p} 1 0`} aria-hidden="true">
+  {id === 'mpv' && <>
+    <path d={`M5 ${alas} V16 Q6 4 18 3 H100 Q110 3 117 10 L138 28 L162 33 Q171 36 171 46 V${alas} Q171 ${alas+3} 166 ${alas+3} H10 Q5 ${alas+3} 5 ${alas}Z`} fill="#24463a"/>
+    <path d="M12 27 V15 Q13 10 19 10 H40 V27Z M45 10 H77 V27H45Z M82 10 H99 Q105 10 109 14 L124 27 H82Z" fill="#bcd8e3"/>
+    <path d={`M5 42 H171 V46 H5Z`} fill="#eda544"/><rect x="161" y="36" width="9" height="6" rx="2" fill="#fff3d6"/><rect x="5" y="33" width="5" height="9" fill="#c4442e"/>
+  </>}
+  {van && <>
+    <path d={`M4 ${alas} V14 Q4 3 16 3 H${p-62} Q${p-50} 3 ${p-43} 12 L${p-20} ${t*.47} Q${p-4} ${t*.52} ${p-4} ${t*.64} V${alas} Q${p-4} ${alas+3} ${p-9} ${alas+3} H9 Q4 ${alas+3} 4 ${alas}Z`} fill="#24463a"/>
+    <path d={`M${p-61} ${jendelaAtas} H${p-52} L${p-30} ${jendelaAtas+jendelaTinggi} H${p-61}Z`} fill="#bcd8e3"/>
+  </>}
+  {bus && <>
+    <path d={`M4 ${alas} V16 Q4 3 18 3 H${p-34} Q${p-18} 3 ${p-13} 18 L${p-4} ${t*.6} V${alas} Q${p-4} ${alas+3} ${p-9} ${alas+3} H9 Q4 ${alas+3} 4 ${alas}Z`} fill="#24463a"/>
+    <path d={`M${p-32} ${jendelaAtas-6} H${p-22} L${p-9} ${t*.6} H${p-32}Z`} fill="#bcd8e3"/>
+    <rect x={p-53} y={jendelaAtas} width="17" height={alas-jendelaAtas-4} rx="2" fill="#8fb4c2"/>
+    <path d={`M12 ${alas-13} H${p*.5}`} stroke="#16302a" stroke-width="2"/>
+  </>}
+  {id !== 'mpv' && <>
+    {Array.from({ length: jumlah }, (_, i) => <rect x={awal + i * lebar} y={jendelaAtas} width={lebar - 4} height={jendelaTinggi} rx="3" fill="#bcd8e3"/>)}
+    <path d={`M4 ${t*.62} H${(bus ? p-56 : p-5)} V${t*.62+6} H4Z`} fill="#eda544"/>
+    <rect x={p-14} y={t*.68} width="10" height="8" rx="2" fill="#fff3d6"/><rect x="4" y={t*.68} width="5" height="11" fill="#c4442e"/>
+  </>}
+  {roda.map((x) => <><circle cx={x} cy={t-r} r={r} fill="#14241f"/><circle cx={x} cy={t-r} r={r*.5} fill="#cfd8d4"/></>)}
+</svg>
